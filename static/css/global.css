@@ -778,19 +778,43 @@ body {
     text-align: center;
   }
 
+  .dropdown-link {
+    display: block;
+    width: 100%;
+    padding: 12px 16px;
+  }
+
   .dropdown-menu {
     position: static;
-    display: none;
+    display: none !important;
     width: 100%;
     min-width: unset;
     box-shadow: none;
     border-radius: 0;
-    padding: 6px 0 10px;
-    background: rgba(0, 0, 0, 0.08) !important;
+    padding: 0;
+    margin: 0;
+    background: #5f84bc !important;
+    overflow: hidden;
   }
 
+  .dropdown-menu a {
+    font-size: 14px;
+    padding: 12px 16px;
+    display: block;
+    width: 100%;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  /* აღარ გამოიყენო hover mobile/tablet-ზე */
   .dropdown:hover .dropdown-menu {
-    display: flex;
+    display: none !important;
+  }
+
+  /* მხოლოდ მაშინ გამოჩნდეს, თუ JS active კლასს ამატებს */
+  .dropdown.active .dropdown-menu {
+    display: flex !important;
+    flex-direction: column;
   }
 
   .dropdown-menu a {
@@ -969,6 +993,7 @@ body {
     display: block;
   }
 
+
   /* ======================
      FOOTER TOGGLE
      ====================== */
@@ -1016,23 +1041,25 @@ body {
      ====================== */
   .footer-middle h3,
   .footer-right h3 {
-    margin-left: 20px;     /* auto margins center the section */
-    margin-right: auto;
+    margin-left: 0;
+    margin-right: 0;
+    text-align: center;
   }
 
   .footer-middle p,
   .footer-right p {
-    margin-left: auto;
-    margin-right: auto;    /* center paragraph text */
+    margin-left: 0;
+    margin-right: 0;
+    text-align: center;
+  }
+
+  .footer-social-icons {
+    justify-content: center;
+    margin-left: 0;
   }
 
   .footer-right {
     margin: 0;
-  }
-  
-  .footer-social-icons {
-    justify-content: center;
-    margin-left: 20px;
   }
 
   .admin-panel-wrapper {
