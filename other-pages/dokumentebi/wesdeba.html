@@ -1,182 +1,186 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ka">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/png" href="../../static/img/gerbi.png">
-    <title>ნოღოხაშის საჯარო სკოლა</title>
-    <link rel="stylesheet" href="../../static/css/reset.css">
-    <link rel="stylesheet" href="../../static/css/global.css">
-    <link rel="stylesheet" href="../../static/css/dokumentebi.css">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"rel="stylesheet"/>
+    <title>წესდება — ნოღოხაშის საჯარო სკოლა</title>
 
-    <!-- fonts -->
-     <link rel="stylesheet" href="https://cdn.web-fonts.ge/fonts/bpg-banner-caps/css/bpg-banner-caps.min.css">
-     <link rel="stylesheet" href="https://cdn.web-fonts.ge/fonts/bpg-rioni-arial/css/bpg-rioni-arial.min.css">
-
-     <!-- Slick CSS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css"/>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css"/>
-
+    <link rel="stylesheet" href="../../static/css/tokens.css">
+    <link rel="stylesheet" href="../../static/css/base.css">
+    <link rel="stylesheet" href="../../static/css/components.css">
+    <link rel="stylesheet" href="../../static/css/pages.css">
 </head>
 <body>
     <div id="pageLoader" class="page-loader">
         <div class="loader-wrapper">
-
-            <div class="loader-visual">
-                <img src="../../static/img/animation.gif" class="loader-gif" alt="loading">
-
-                <div class="loader-circles">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </div>
-            </div>
-
+            <img src="../../static/img/gerbi.png" class="loader-crest" alt="ნოღოხაშის საჯარო სკოლა">
             <p class="loader-text">იტვირთება...</p>
-
         </div>
     </div>
-    <div class="header-hover-zone"></div>
+
     <header class="main-navbar">
         <div class="nav-container">
             <a href="../../index.html" class="logo-container">
-                <img src="../../static/img/gerbi.png" alt="gerbi" class="logo">
+                <img src="../../static/img/gerbi.png" alt="სკოლის გერბი" class="logo">
                 <div class="school-name">ნოღოხაშის საჯარო სკოლა</div>
             </a>
-            <div class="burger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
+
+            <button type="button" class="burger" aria-label="მენიუს გახსნა" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+
             <nav class="menu">
                 <div class="dropdown">
-                        <a href="#" class="dropdown-link active">ჩვენს შესახებ</a>
-                        <div class="dropdown-menu">
-                            <a href="../our-school/istoria.html">ისტორია</a>
-                            <a href="../our-school/misia-xedva.html">მისია და ხედვა</a>
-                            <a href="../our-school/struqtura.html">სტრუქტურა</a>
-                            <a href="../our-school/dokumentebi.html">იურიდიული დოკუმენტები</a>
-                            <a href="../our-school/strategiuli.html">სტრატეგიული გეგმა</a>
-                            <a href="../our-school/biujeti.html">ბიუჯეტი</a>
-                            <a href="../our-school/infrastruqtura.html">ინფრასტრუქტურა</a>
+                    <a href="#" class="dropdown-link active">ჩვენს შესახებ <span class="dropdown-chevron">▼</span></a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-inner">
+                            <div class="dropdown-intro">
+                                <p class="dropdown-intro-label">ინსტიტუციური პროფილი</p>
+                                <h3 class="dropdown-intro-title">ჩვენს შესახებ</h3>
+                                <p class="dropdown-intro-text">სსიპ ქალაქ აბაშის ნოღოხაშის საჯარო სკოლის ისტორია, მმართველობა, სტრატეგიული განვითარება და ოფიციალური დოკუმენტაცია.</p>
+                            </div>
+                            <div class="dropdown-links-grid">
+                                <a href="../our-school/istoria.html">ისტორია</a>
+                                <a href="../our-school/misia-xedva.html">მისია და ხედვა</a>
+                                <a href="../our-school/struqtura.html">სტრუქტურა</a>
+                                <a href="../our-school/dokumentebi.html" class="active">იურიდიული დოკუმენტები</a>
+                                <a href="../our-school/strategiuli.html">სტრატეგიული გეგმა</a>
+                                <a href="../our-school/biujeti.html">ბიუჯეტი</a>
+                                <a href="../our-school/infrastruqtura.html">ინფრასტრუქტურა</a>
+                            </div>
                         </div>
                     </div>
+                </div>
 
-                    <div class="dropdown">
-                        <a href="#" class="dropdown-link">სასწავლო პროცესი</a>
-                        <div class="dropdown-menu">
-                            <a href="../personal.html">პერსონალი</a>
-                            <a href="../studying-process/wreebi.html">წრეები/კლუბები</a>
-                            <a href="../studying-process/migeba-mobiloba.html">მიღება და მობილობა</a>
-                            <a href="../studying-process/registracia.html">სკოლაში რეგისტრაცია</a>
-                        
+                <div class="dropdown">
+                    <a href="#" class="dropdown-link">სასწავლო პროცესი <span class="dropdown-chevron">▼</span></a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-inner">
+                            <div class="dropdown-intro">
+                                <p class="dropdown-intro-label">აკადემიური ცხოვრება</p>
+                                <h3 class="dropdown-intro-title">სასწავლო პროცესი</h3>
+                                <p class="dropdown-intro-text">პედაგოგიური გუნდი, მოსწავლეთა წრეები და კლუბები, სკოლაში რეგისტრაციისა და მობილობის წესები.</p>
+                            </div>
+                            <div class="dropdown-links-grid">
+                                <a href="../personal.html">პერსონალი</a>
+                                <a href="../studying-process/wreebi.html">წრეები/კლუბები</a>
+                                <a href="../studying-process/migeba-mobiloba.html">მიღება და მობილობა</a>
+                                <a href="../studying-process/registracia.html">სკოლაში რეგისტრაცია</a>
+                            </div>
                         </div>
                     </div>
+                </div>
 
-                    <a href="../library/debuleba.html">ბიბლიოთეკა</a>
-                    <a href="../news.html">სიახლეები</a>
-                    <a href="../gallery.html">გალერეა</a>
-                    <a href="../contact.html">კონტაქტი</a>
-
+                <a href="../library/debuleba.html">ბიბლიოთეკა</a>
+                <a href="../news.html">სიახლეები</a>
+                <a href="../gallery.html">გალერეა</a>
+                <a href="../contact.html">კონტაქტი</a>
             </nav>
         </div>
     </header>
-    
-    <section class="document-view-section fade-in">
 
-        <div class="document-top">
-            <h2>წესდება</h2>
-            <p>
-                დოკუმენტი განსაზღვრავს სკოლაში მოსწავლის მიღების, რეგისტრაციის, მობილობის, სტატუსის შეჩერებისა და აღდგენის პროცედურებს.
-            </p>
-        </div>
+    <main>
+        <section class="page-hero">
+            <div class="site-container">
+                <nav class="breadcrumbs" aria-label="გზამკვლევი">
+                    <a href="../../index.html">მთავარი</a>
+                    <span>/</span>
+                    <a href="../our-school/dokumentebi.html">იურიდიული დოკუმენტები</a>
+                    <span>/</span>
+                    <span>წესდება</span>
+                </nav>
+                <h1>წესდება</h1>
+                <p class="page-lead">დოკუმენტი განსაზღვრავს სკოლაში მოსწავლის მიღების, რეგისტრაციის, მობილობის, სტატუსის შეჩერებისა და აღდგენის პროცედურებს.</p>
+            </div>
+        </section>
 
-        <div class="document-viewer">
-            <iframe
-                src="../../static/files/wesdeba.pdf#view=FitH"
-                title="წესდება PDF">
-            </iframe>
-        </div>
+        <section class="page-section fade-in">
+            <div class="site-container">
+                <div class="document-toolbar">
+                    <a href="../our-school/dokumentebi.html" class="link-editorial">← ყველა დოკუმენტი</a>
+                    <a href="../../static/files/wesdeba.pdf" target="_blank" rel="noopener" class="btn-editorial">იხილე სრულ გვერდზე</a>
+                </div>
 
-        <div class="document-actions">
-            <a href="../../static/files/wesdeba.pdf"
-            target="_blank"
-            class="document-fullscreen-btn">
-                იხილე სრულ გვერდზე
-            </a>
-        </div>
-
-    </section>
+                <div class="document-viewer">
+                    <iframe src="../../static/files/wesdeba.pdf#view=FitH" title="წესდება PDF"></iframe>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <footer class="footer">
-        <div class="footer-container">  
-            <div class="footer-left">
+        <div class="site-container">
+            <div class="footer-top-band">
                 <div class="footer-logo-section">
-                    <img src="../../static/img/gerbi.png" alt="gerbi" class="footer-logo">
-                    <div class="footer-school-name">ნოღოხაშის<br>საჯარო სკოლა</div>
+                    <img src="../../static/img/gerbi.png" alt="სკოლის გერბი" class="footer-logo">
+                    <div class="footer-school-name">ნოღოხაშის საჯარო სკოლა</div>
                 </div>
                 <div class="footer-social-icons">
-                    <a href="https://www.facebook.com/profile.php?id=100063573340652" target="_blank" class="social-icon" aria-label="social media">
-                        <img src="../../static/icon/facebook.svg" alt="facebook">
+                    <a href="https://www.facebook.com/profile.php?id=100063573340652" target="_blank" rel="noopener" class="social-icon" aria-label="Facebook">
+                        <img src="../../static/icon/facebook.svg" alt="Facebook">
                     </a>
-                    <a href="https://mes.gov.ge/" target="_blank" class="social-icon mini" aria-label="Social Media">
-                        <img src="../../static/icon/saministro.svg" alt="saministro">
+                    <a href="https://mes.gov.ge/" target="_blank" rel="noopener" class="social-icon" aria-label="სამინისტრო">
+                        <img src="../../static/icon/saministro.svg" alt="სამინისტრო">
                     </a>
-                    <a href="https://naec.ge/" target="_blank" class="social-icon" aria-label="Social Media">
-                        <img src="../../static/icon/naec.svg" alt="naec">
+                    <a href="https://naec.ge/" target="_blank" rel="noopener" class="social-icon" aria-label="NAEC">
+                        <img src="../../static/icon/naec.svg" alt="NAEC">
                     </a>
-                    <a href="https://onlineschool.emis.ge/auth" target="_blank" class="social-icon mini" aria-label="Social Media">
-                        <img src="../../static/icon/jurnal.svg" alt="jurnali">
+                    <a href="https://onlineschool.emis.ge/auth" target="_blank" rel="noopener" class="social-icon" aria-label="ელექტრონული ჟურნალი">
+                        <img src="../../static/icon/jurnal.svg" alt="ჟურნალი">
                     </a>
                 </div>
             </div>
 
-            <div class="footer-middle">
-                <h3 class="footer-heading footer-toggle"> ზოგადი ინფორმაცია <span class="arrow">▼</span></h3>
-                <nav class="footer-links">
-                    <a href="../our-school/istoria.html">ისტორია</a>
-                    <a href="../our-school/infrastruqtura.html">ინფრასტრუქტურა</a>
-                    <a href="../our-school/struqtura.html">ორგანიზაციული სტრუქტურა</a>
-                    <a href="../studying-process/registracia.html">სკოლაში რეგისტრაცია</a>
-                    <a href="../gallery.html">გალერეა</a>
-                    <a href="../news.html">სიახლეები</a>
-                </nav>
-            </div>
+            <div class="footer-columns">
+                <div>
+                    <h3 class="footer-heading">ზოგადი ინფორმაცია</h3>
+                    <nav class="footer-links">
+                        <a href="../our-school/istoria.html">ისტორია</a>
+                        <a href="../our-school/infrastruqtura.html">ინფრასტრუქტურა</a>
+                        <a href="../our-school/struqtura.html">ორგანიზაციული სტრუქტურა</a>
+                        <a href="../our-school/dokumentebi.html">იურიდიული დოკუმენტები</a>
+                    </nav>
+                </div>
 
-            <div class="footer-right">
-                <a href="../contact.html"><h3 class="footer-heading">კონტაქტი</h3></a>
-                <div class="footer-contact">
-                    <a href="https://maps.app.goo.gl/xTBkVukLy9KH2Gym8" target="_blank">
-                        <div class="contact-item">
+                <div>
+                    <h3 class="footer-heading">სასწავლო პროცესი</h3>
+                    <nav class="footer-links">
+                        <a href="../personal.html">პერსონალი</a>
+                        <a href="../studying-process/wreebi.html">წრეები/კლუბები</a>
+                        <a href="../studying-process/registracia.html">სკოლაში რეგისტრაცია</a>
+                        <a href="../gallery.html">გალერეა</a>
+                        <a href="../news.html">სიახლეები</a>
+                    </nav>
+                </div>
+
+                <div>
+                    <h3 class="footer-heading"><a href="../contact.html">კონტაქტი</a></h3>
+                    <div class="footer-contact">
+                        <a href="https://maps.app.goo.gl/xTBkVukLy9KH2Gym8" target="_blank" rel="noopener" class="contact-item">
                             <img src="../../static/icon/location_on.svg" alt="">
-                            <span>ქ.აბაშა, შუბლაძის #23</span>
-                        </div>
-                    </a>
-                    <div class="contact-item">
-                        <img src="../../static/icon/call.svg" alt="">
-                        <span>+995 577 55 93 45</span>
-                    </div>
-                    <div class="contact-item">
-                        <img src="../../static/icon/mail.svg" alt="">
-                        <a href="https://mail.google.com/mail/?view=cm&to=noghokhashi@mes.gov.ge" target="_blank">
-                            noghokhashi@mes.gov.ge
+                            <span>ქ. აბაშა, შუბლაძის #23</span>
+                        </a>
+                        <a href="tel:+995577559345" class="contact-item">
+                            <img src="../../static/icon/call.svg" alt="">
+                            <span>+995 577 55 93 45</span>
+                        </a>
+                        <a href="mailto:noghokhashi@mes.gov.ge" class="contact-item">
+                            <img src="../../static/icon/mail.svg" alt="">
+                            <span>noghokhashi@mes.gov.ge</span>
                         </a>
                     </div>
                 </div>
             </div>
-        </div>
 
-        <div class="footer-separator"></div>
-        <div class="footer-bottom">© ყველა უფლება დაცულია. ნოღოხაშის საჯარო სკოლა</div>
+            <div class="footer-bottom">
+                <span>© ყველა უფლება დაცულია. ნოღოხაშის საჯარო სკოლა</span>
+                <span>სსიპ ქალაქ აბაშის ნოღოხაშის საჯარო სკოლა</span>
+            </div>
+        </div>
     </footer>
 
-    <button class="scroll-top" id="scrollTopBtn">
-        ↑
-    </button>
+    <button type="button" class="scroll-top" id="scrollTopBtn" aria-label="ზემოთ ასვლა">↑</button>
     <script type="module" src="../../static/js/global.js"></script>
-    <script type="module" src="../../static/js/firebase.js"></script>
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
 </body>
 </html>

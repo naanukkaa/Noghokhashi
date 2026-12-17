@@ -1,0 +1,78 @@
+/* =========================================================
+   LOCAL GEORGIAN FONTS (static/fonts/)
+========================================================= */
+@font-face {
+    font-family: "LGV tavdrigina";
+    src: url("../fonts/LGV tavdrigina - Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "LGV Anastasia 2025 Geo";
+    src: url("../fonts/LGV Anastasia 2025 Geo - Bold.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Dachi The Lynx";
+    src: url("../fonts/Dachi The Lynx - Regular.otf") format("opentype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "BPG LE Studio 02";
+    src: url("../fonts/BPG LE Studio 02 - Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "BPG Rioni Arial";
+    src: url("../fonts/BPG Rioni Arial - Regular.otf") format("opentype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    /* Institutional Ivory & Navy Palette */
+    --ivory: #FAF8F3;
+    --ivory-alt: #F1EDE4;
+    --surface: #FFFFFF;
+    --navy-dark: #172638;
+    --navy-brand: #315283;
+    --blue-mid: #6c8fc4;
+    --blue-pale: #d9e3f1;
+    --gold: #C6A067;
+    --gold-muted: #B08B52;
+
+    /* Ink & Text */
+    --ink-primary: #172638;
+    --ink-secondary: #4A5568;
+    --ink-muted: #718096;
+    --ink-on-dark: #FAF8F3;
+    --ink-on-dark-muted: rgba(250, 248, 243, 0.72);
+
+    /* 1px Architectural Hairlines */
+    --line-light: rgba(23, 38, 56, 0.13);
+    --line-dark: rgba(250, 248, 243, 0.16);
+    --line-gold: rgba(198, 160, 103, 0.55);
+
+    /* Typography System */
+    --font-serif: "LGV Anastasia 2025 Geo", Georgia, serif;
+    --font-sans: "BPG Rioni Arial", "Noto Sans Georgian", -apple-system, sans-serif;
+    --font-ui: "BPG LE Studio 02", "BPG Rioni Arial", "Noto Sans Georgian", sans-serif;
+    --font-label: "LGV tavdrigina", "BPG LE Studio 02", sans-serif;
+
+    /* Layout */
+    --container-max: 1280px;
+    --nav-height: 84px;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}

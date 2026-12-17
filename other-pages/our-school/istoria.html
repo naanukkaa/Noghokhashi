@@ -1,236 +1,241 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ka">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/png" href="../../static/img/gerbi.png">
-    <title>ნოღოხაშის საჯარო სკოლა</title>
-    <link rel="stylesheet" href="../../static/css/reset.css">
-    <link rel="stylesheet" href="../../static/css/global.css">
-    <link rel="stylesheet" href="../../static/css/our-school/istoria.css">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"rel="stylesheet"/>
+    <title>ისტორია — ნოღოხაშის საჯარო სკოლა</title>
 
-    <!-- fonts -->
-     <link rel="stylesheet" href="https://cdn.web-fonts.ge/fonts/bpg-banner-caps/css/bpg-banner-caps.min.css">
-     <link rel="stylesheet" href="https://cdn.web-fonts.ge/fonts/bpg-rioni-arial/css/bpg-rioni-arial.min.css">
-     <link rel="stylesheet" href="//cdn.web-fonts.ge/fonts/bpg-mikheil-stefane/css/bpg-mikheil-stefane.min.css">
-
-     <!-- Slick CSS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css"/>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css"/>
-
+    <link rel="stylesheet" href="../../static/css/tokens.css">
+    <link rel="stylesheet" href="../../static/css/base.css">
+    <link rel="stylesheet" href="../../static/css/components.css">
+    <link rel="stylesheet" href="../../static/css/pages.css">
 </head>
 <body>
     <div id="pageLoader" class="page-loader">
         <div class="loader-wrapper">
-
-            <div class="loader-visual">
-                <img src="../../static/img/animation.gif" class="loader-gif" alt="loading">
-
-                <div class="loader-circles">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </div>
-            </div>
-
+            <img src="../../static/img/gerbi.png" class="loader-crest" alt="ნოღოხაშის საჯარო სკოლა">
             <p class="loader-text">იტვირთება...</p>
-
         </div>
     </div>
-    <div class="header-hover-zone"></div>
+
     <header class="main-navbar">
         <div class="nav-container">
             <a href="../../index.html" class="logo-container">
-                <img src="../../static/img/gerbi.png" alt="gerbi" class="logo">
+                <img src="../../static/img/gerbi.png" alt="სკოლის გერბი" class="logo">
                 <div class="school-name">ნოღოხაშის საჯარო სკოლა</div>
             </a>
-            <div class="burger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
+
+            <button type="button" class="burger" aria-label="მენიუს გახსნა" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+
             <nav class="menu">
                 <div class="dropdown">
-                        <a href="#" class="dropdown-link active">ჩვენს შესახებ</a>
-                        <div class="dropdown-menu">
-                            <a href="../our-school/istoria.html" class="active">ისტორია</a>
-                            <a href="../our-school/misia-xedva.html">მისია და ხედვა</a>
-                            <a href="../our-school/struqtura.html">სტრუქტურა</a>
-                            <a href="../our-school/dokumentebi.html">იურიდიული დოკუმენტები</a>
-                            <a href="../our-school/strategiuli.html">სტრატეგიული გეგმა</a>
-                            <a href="../our-school/biujeti.html">ბიუჯეტი</a>
-                            <a href="../our-school/infrastruqtura.html">ინფრასტრუქტურა</a>
+                    <a href="#" class="dropdown-link active">ჩვენს შესახებ <span class="dropdown-chevron">▼</span></a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-inner">
+                            <div class="dropdown-intro">
+                                <p class="dropdown-intro-label">ინსტიტუციური პროფილი</p>
+                                <h3 class="dropdown-intro-title">ჩვენს შესახებ</h3>
+                                <p class="dropdown-intro-text">სსიპ ქალაქ აბაშის ნოღოხაშის საჯარო სკოლის ისტორია, მმართველობა, სტრატეგიული განვითარება და ოფიციალური დოკუმენტაცია.</p>
+                            </div>
+                            <div class="dropdown-links-grid">
+                                <a href="istoria.html" class="active">ისტორია</a>
+                                <a href="misia-xedva.html">მისია და ხედვა</a>
+                                <a href="struqtura.html">სტრუქტურა</a>
+                                <a href="dokumentebi.html">იურიდიული დოკუმენტები</a>
+                                <a href="strategiuli.html">სტრატეგიული გეგმა</a>
+                                <a href="biujeti.html">ბიუჯეტი</a>
+                                <a href="infrastruqtura.html">ინფრასტრუქტურა</a>
+                            </div>
                         </div>
                     </div>
+                </div>
 
-                    <div class="dropdown">
-                        <a href="#" class="dropdown-link">სასწავლო პროცესი</a>
-                        <div class="dropdown-menu">
-                            <a href="../personal.html">პერსონალი</a>
-                            <a href="../studying-process/wreebi.html">წრეები/კლუბები</a>
-                            <a href="../studying-process/migeba-mobiloba.html">მიღება და მობილობა</a>
-                            <a href="../studying-process/registracia.html">სკოლაში რეგისტრაცია</a>
-                        
+                <div class="dropdown">
+                    <a href="#" class="dropdown-link">სასწავლო პროცესი <span class="dropdown-chevron">▼</span></a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-inner">
+                            <div class="dropdown-intro">
+                                <p class="dropdown-intro-label">აკადემიური ცხოვრება</p>
+                                <h3 class="dropdown-intro-title">სასწავლო პროცესი</h3>
+                                <p class="dropdown-intro-text">პედაგოგიური გუნდი, მოსწავლეთა წრეები და კლუბები, სკოლაში რეგისტრაციისა და მობილობის წესები.</p>
+                            </div>
+                            <div class="dropdown-links-grid">
+                                <a href="../personal.html">პერსონალი</a>
+                                <a href="../studying-process/wreebi.html">წრეები/კლუბები</a>
+                                <a href="../studying-process/migeba-mobiloba.html">მიღება და მობილობა</a>
+                                <a href="../studying-process/registracia.html">სკოლაში რეგისტრაცია</a>
+                            </div>
                         </div>
                     </div>
+                </div>
 
-                    <a href="../library/debuleba.html">ბიბლიოთეკა</a>
-                    <a href="../news.html">სიახლეები</a>
-                    <a href="../gallery.html">გალერეა</a>
-                    <a href="../contact.html">კონტაქტი</a>
-
+                <a href="../library/debuleba.html">ბიბლიოთეკა</a>
+                <a href="../news.html">სიახლეები</a>
+                <a href="../gallery.html">გალერეა</a>
+                <a href="../contact.html">კონტაქტი</a>
             </nav>
         </div>
     </header>
-    
-    <section class="school-history-timeline fade-in">
-        <div class="main-content">
-            <p class="main-p">ჩვენს შესახებ > ისტორია</p>
 
-        <div class="history-top">
-            <h2>სკოლის ისტორია</h2>
-            <p>სკოლის გზა წარსულიდან დღემდე</p>
-        </div>
+    <main>
+        <section class="page-hero">
+            <div class="site-container">
+                <nav class="breadcrumbs" aria-label="გზამკვლევი">
+                    <a href="../../index.html">მთავარი</a>
+                    <span>/</span>
+                    <span>ჩვენს შესახებ</span>
+                    <span>/</span>
+                    <span>ისტორია</span>
+                </nav>
+                <h1>სკოლის ისტორია</h1>
+                <p class="page-lead">სკოლის საუკუნოვანი გზა 1922 წლიდან დღემდე.</p>
+            </div>
+        </section>
 
-        <div class="history-timeline">
-            <button class="history-point active" data-target="history-1922">1922</button>
-            <button class="history-point" data-target="history-1990s">1990-იანი წლები</button>
-            <button class="history-point" data-target="history-2025">2025</button>
-        </div>
-
-        <div class="history-panels">
-            <div class="history-panel active" id="history-1922">
-                <div class="history-image">
-                    <img src="../../static/img/oldscl.jpeg" alt="სკოლის ძველი ფოტო 1922 წლიდან">
+        <section class="page-section fade-in">
+            <div class="site-container">
+                <div class="history-timeline">
+                    <button type="button" class="history-point active" data-target="history-1922">1922</button>
+                    <button type="button" class="history-point" data-target="history-1990s">1990-იანი წლები</button>
+                    <button type="button" class="history-point" data-target="history-2025">2025</button>
                 </div>
-                <div class="history-text">
-                    <h3>1922-1979 წლები: ისტორიის დასაწყისი</h3>
+
+                <div class="history-panels">
+                    <div class="history-panel active" id="history-1922">
+                        <div class="history-image">
+                            <img src="../../static/img/oldscl.jpeg" alt="სკოლის ძველი ფოტო 1922 წლიდან">
+                        </div>
+                        <div class="history-text">
+                            <h3>1922–1979 წლები: ისტორიის დასაწყისი</h3>
+                            <p>
+                                ჩვენს სკოლას საუკუნოვანი ისტორია აქვს. მან ფუნქციონირება 1922 წელს, დაწყებითი სკოლის სტატუსით დაიწყო. თავდაპირველად, საკუთარი შენობის არქონის გამო, სასწავლო პროცესი ნოღოხაშში მცხოვრები გიორგი ძნელაძის სახლში მიმდინარეობდა. 1935 წელს იგი შვიდწლიან სკოლად გადაკეთდა და ახლად აშენებულ ხის შენობაში განთავსდა (დირექტორი: ილარიონ ჯოჯუა). 40-იანი წლებისთვის სკოლა მოსწავლეთა სიმრავლით გამოირჩეოდა, სწავლა ორ ცვლაში მიმდინარეობდა და ისწავლებოდა მრავალფეროვანი დისციპლინები — ასტრონომიითა და გეომეტრიით დაწყებული, სუფთა წერითა და ხაზვით დასრულებული.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="history-panel" id="history-1990s">
+                        <div class="history-image">
+                            <img src="../../static/img/midscl.jpg" alt="სკოლის ფოტო 1990-იანი წლებიდან">
+                        </div>
+                        <div class="history-text">
+                            <h3>1979–2024 წლები: განვითარება და ტრადიციები</h3>
+                            <p>
+                                1979 წელს, მაშინდელი დირექტორის, ჟუჟუნა არჩაიას თაოსნობით, ძველი ხის შენობის ნაცვლად აშენდა 192 მოსწავლეზე გათვლილი კაპიტალური ორსართულიანი სკოლა დიდი სპორტული დარბაზით. ათწლეულების განმავლობაში სკოლას ხელმძღვანელობდა არაერთი ღირსეული დირექტორი, ხოლო 2019 წლიდან სკოლის დირექტორია ქალბატონი ასმათ აბულაძე.
+                            </p>
+                            <p>
+                                ნოღოხაშის საჯარო სკოლა ყოველთვის ამაყობდა თავისი პედაგოგებითა და კურსდამთავრებულებით. დღეს აქ წარმატებით ასწავლიან საქართველოს დამსახურებული მასწავლებელი დარეჯან ცომაია (რომელიც დედის, ციალა ღვინჯილიას გზას აგრძელებს) და მრავალწლიანი გამოცდილების მქონე პროფესიონალები: მალინა გაბელაია, თამთა ძველაია, ირმა გვაზავა და ბელა კუჭუხიძე.
+                            </p>
+                            <p class="history-list-title">ჩვენი სკოლის კედლებში აღიზარდა არაერთი საამაყო პიროვნება:</p>
+                            <ul class="custom-list">
+                                <li><strong>გიგა გაბელია</strong> — აბაშის მუნიციპალიტეტის მერი;</li>
+                                <li><strong>აკაკი და ვაჟა გაბელიები</strong> — პროფესორები, წარმატებული მეცნიერები;</li>
+                                <li><strong>ზვიად გაბელია</strong> — წარმატებული ოთორინოლარინგოლოგი;</li>
+                                <li><strong>დოდო გაბელია, დები ბოკუჩავები და ჭანჭავები</strong> — წარმატებული პედაგოგები და განათლების სფეროს მოღვაწეები.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="history-panel" id="history-2025">
+                        <div class="history-image">
+                            <img src="../../static/img/newscl.jpg" alt="განახლებული სკოლა 2025 წელს">
+                        </div>
+                        <div class="history-text">
+                            <h3>2024 წლიდან დღემდე: თანამედროვე სტანდარტები</h3>
+                            <p>
+                                საქართველოს პრემიერ-მინისტრის სკოლების სრული რეაბილიტაციის პროგრამის ფარგლებში, სკოლას ჩაუტარდა სრული რეაბილიტაცია თანამედროვე სტანდარტების შესაბამისად. დღეს იგი აღჭურვილია უახლესი სასწავლო რესურსებითა და ტექნოლოგიებით.
+                            </p>
+                            <p>
+                                ნოღოხაშის საჯარო სკოლა კვლავაც ღირსეულად პასუხობს თანამედროვე გამოწვევებს და აგრძელებს მომავალი თაობების აღზრდის საპატიო საქმეს.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="history-signature">
                     <p>
-                        ჩვენს სკოლას საუკუნოვანი ისტორია აქვს. მან ფუნქციონირება 1922 წელს, დაწყებითი სკოლის სტატუსით დაიწყო. თავდაპირველად, საკუთარი შენობის არქონის გამო, სასწავლო პროცესი ნოღოხაშში მცხოვრები გიორგი ძნელაძის სახლში მიმდინარეობდა. 1935 წელს იგი შვიდწლიან სკოლად გადაკეთდა და ახლად აშენებულ ხის შენობაში განთავსდა (დირექტორი: ილარიონ ჯოჯუა). 40-იანი წლებისთვის სკოლა მოსწავლეთა სიმრავლით გამოირჩეოდა, სწავლა ორ ცვლაში მიმდინარეობდა და ისწავლებოდა მრავალფეროვანი დისციპლინები — ასტრონომიითა და გეომეტრიით დაწყებული, სუფთა წერითა და ხაზვით დასრულებული.
+                        პატივისცემით,<br>
+                        სსიპ ქალაქ აბაშის ნოღოხაშის საჯარო სკოლის დირექტორი, ასმათ აბულაძე
                     </p>
                 </div>
             </div>
-
-            <div class="history-panel" id="history-1990s">
-                <div class="history-image">
-                    <img src="../../static/img/midscl.jpg" alt="სკოლის ფოტო 1990-იანი წლებიდან">
-                </div>
-
-                <div class="history-text">
-                    <h3>1979-2024 წლები: განვითარება და ტრადიციები</h3>
-
-                    <p>
-                        1979 წელს, მაშინდელი დირექტორის, ჟუჟუნა არჩაიას თაოსნობით, ძველი ხის შენობის ნაცვლად აშენდა 192 მოსწავლეზე გათვლილი კაპიტალური ორსართულიანი სკოლა დიდი სპორტული დარბაზით. ათწლეულების განმავლობაში სკოლას ხელმძღვანელობდა არაერთი ღირსეული დირექტორი, ხოლო 2019 წლიდან სკოლის დირექტორია ქალბატონი ასმათ აბულაძე.
-                    </p>
-
-                    <p>
-                        ნოღოხაშის საჯარო სკოლა ყოველთვის ამაყობდა თავისი პედაგოგებითა და კურსდამთავრებულებით. დღეს აქ წარმატებით ასწავლიან საქართველოს დამსახურებული მასწავლებელი დარეჯან ცომაია (რომელიც დედის, ციალა ღვინჯილიას გზას აგრძელებს) და მრავალწლიანი გამოცდილების მქონე პროფესიონალები: მალინა გაბელაია, თამთა ძველაია, ირმა გვაზავა და ბელა კუჭუხიძე.
-                    </p>
-
-                    <p class="history-list-title">ჩვენი სკოლის კედლებში აღიზარდა არაერთი საამაყო პიროვნება:</p>
-
-                    <ul class="custom-list">
-                        <li><strong>გიგა გაბელია</strong> — აბაშის მუნიციპალიტეტის მერი;</li>
-                        <li><strong>აკაკი და ვაჟა გაბელიები</strong> — პროფესორები, წარმატებული მეცნიერები;</li>
-                        <li><strong>ზვიად გაბელია</strong> — წარმატებული ოთორინოლარინგოლოგი;</li>
-                        <li><strong>დოდო გაბელია, დები ბოკუჩავები და ჭანჭავები</strong> — წარმატებული პედაგოგები და განათლების სფეროს მოღვაწეები.</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="history-panel" id="history-2025">
-                <div class="history-image">
-                    <img src="../../static/img/newscl.jpg" alt="განახლებული სკოლა 2025 წელს">
-                </div>
-                <div class="history-text">
-                    <h3>2024 წლიდან დღემდე: თანამედროვე სტანდარტები</h3>
-                    <p>
-                        საქართველოს პრემიერ-მინისტრის სკოლების სრული რეაბილიტაციის პროგრამის ფარგლებში, სკოლას ჩაუტარდა სრული რეაბილიტაცია თანამედროვე სტანდარტების შესაბამისად. დღეს იგი აღჭურვილია უახლესი სასწავლო რესურსებითა და ტექნოლოგიებით.
-                        <br>ნოღოხაშის საჯარო სკოლა კვლავაც ღირსეულად პასუხობს თანამედროვე გამოწვევებს და აგრძელებს მომავალი თაობების აღზრდის საპატიო საქმეს.
-                    </p>
-                </div>
-            </div>
-        </div>
-
-        <div class="history-signature">
-            <p>
-                პატივისცემით,<br>
-                სსიპ ქალაქ აბაშის ნოღოხაშის საჯარო სკოლის დირექტორი, ასმათ აბულაძე
-            </p>
-        </div>
-    </div>
-    </section>
-
+        </section>
+    </main>
 
     <footer class="footer">
-        <div class="footer-container">  
-            <div class="footer-left">
+        <div class="site-container">
+            <div class="footer-top-band">
                 <div class="footer-logo-section">
-                    <img src="../../static/img/gerbi.png" alt="gerbi" class="footer-logo">
-                    <div class="footer-school-name">ნოღოხაშის<br>საჯარო სკოლა</div>
+                    <img src="../../static/img/gerbi.png" alt="სკოლის გერბი" class="footer-logo">
+                    <div class="footer-school-name">ნოღოხაშის საჯარო სკოლა</div>
                 </div>
                 <div class="footer-social-icons">
-                    <a href="https://www.facebook.com/profile.php?id=100063573340652" target="_blank" class="social-icon" aria-label="social media">
-                        <img src="../../static/icon/facebook.svg" alt="facebook">
+                    <a href="https://www.facebook.com/profile.php?id=100063573340652" target="_blank" rel="noopener" class="social-icon" aria-label="Facebook">
+                        <img src="../../static/icon/facebook.svg" alt="Facebook">
                     </a>
-                    <a href="https://mes.gov.ge/" target="_blank" class="social-icon mini" aria-label="Social Media">
-                        <img src="../../static/icon/saministro.svg" alt="saministro">
+                    <a href="https://mes.gov.ge/" target="_blank" rel="noopener" class="social-icon" aria-label="სამინისტრო">
+                        <img src="../../static/icon/saministro.svg" alt="სამინისტრო">
                     </a>
-                    <a href="https://naec.ge/" target="_blank" class="social-icon" aria-label="Social Media">
-                        <img src="../../static/icon/naec.svg" alt="naec">
+                    <a href="https://naec.ge/" target="_blank" rel="noopener" class="social-icon" aria-label="NAEC">
+                        <img src="../../static/icon/naec.svg" alt="NAEC">
                     </a>
-                    <a href="https://onlineschool.emis.ge/auth" target="_blank" class="social-icon mini" aria-label="Social Media">
-                        <img src="../../static/icon/jurnal.svg" alt="jurnali">
+                    <a href="https://onlineschool.emis.ge/auth" target="_blank" rel="noopener" class="social-icon" aria-label="ელექტრონული ჟურნალი">
+                        <img src="../../static/icon/jurnal.svg" alt="ჟურნალი">
                     </a>
                 </div>
             </div>
 
-            <div class="footer-middle">
-                <h3 class="footer-heading footer-toggle"> ზოგადი ინფორმაცია <span class="arrow">▼</span></h3>
-                <nav class="footer-links">
-                    <a href="../our-school/istoria.html">ისტორია</a>
-                    <a href="../our-school/infrastuctura.html">ინფრასტრუქტურა</a>
-                    <a href="../our-school/struqtura.html">ორგანიზაციული სტრუქტურა</a>
-                    <a href="registracia.html">სკოლაში რეგისტრაცია</a>
-                    <a href="../gallery.html">გალერეა</a>
-                    <a href="../news.html">სიახლეები</a>
-                </nav>
-            </div>
+            <div class="footer-columns">
+                <div>
+                    <h3 class="footer-heading">ზოგადი ინფორმაცია</h3>
+                    <nav class="footer-links">
+                        <a href="istoria.html">ისტორია</a>
+                        <a href="infrastruqtura.html">ინფრასტრუქტურა</a>
+                        <a href="struqtura.html">ორგანიზაციული სტრუქტურა</a>
+                        <a href="dokumentebi.html">იურიდიული დოკუმენტები</a>
+                    </nav>
+                </div>
 
-            <div class="footer-right">
-                <a href="contact.html"><h3 class="footer-heading">კონტაქტი</h3></a>
-                <div class="footer-contact">
-                    <a href="https://maps.app.goo.gl/xTBkVukLy9KH2Gym8" target="_blank">
-                        <div class="contact-item">
+                <div>
+                    <h3 class="footer-heading">სასწავლო პროცესი</h3>
+                    <nav class="footer-links">
+                        <a href="../personal.html">პერსონალი</a>
+                        <a href="../studying-process/wreebi.html">წრეები/კლუბები</a>
+                        <a href="../studying-process/registracia.html">სკოლაში რეგისტრაცია</a>
+                        <a href="../gallery.html">გალერეა</a>
+                        <a href="../news.html">სიახლეები</a>
+                    </nav>
+                </div>
+
+                <div>
+                    <h3 class="footer-heading"><a href="../contact.html">კონტაქტი</a></h3>
+                    <div class="footer-contact">
+                        <a href="https://maps.app.goo.gl/xTBkVukLy9KH2Gym8" target="_blank" rel="noopener" class="contact-item">
                             <img src="../../static/icon/location_on.svg" alt="">
-                            <span>ქ.აბაშა, შუბლაძის #23</span>
-                        </div>
-                    </a>
-                    <div class="contact-item">
-                        <img src="../../static/icon/call.svg" alt="">
-                        <span>+995 577 55 93 45</span>
-                    </div>
-                    <div class="contact-item">
-                        <img src="../../static/icon/mail.svg" alt="">
-                        <a href="https://mail.google.com/mail/?view=cm&to=noghokhashi@mes.gov.ge" target="_blank">
-                            noghokhashi@mes.gov.ge
+                            <span>ქ. აბაშა, შუბლაძის #23</span>
+                        </a>
+                        <a href="tel:+995577559345" class="contact-item">
+                            <img src="../../static/icon/call.svg" alt="">
+                            <span>+995 577 55 93 45</span>
+                        </a>
+                        <a href="mailto:noghokhashi@mes.gov.ge" class="contact-item">
+                            <img src="../../static/icon/mail.svg" alt="">
+                            <span>noghokhashi@mes.gov.ge</span>
                         </a>
                     </div>
                 </div>
             </div>
-        </div>
 
-        <div class="footer-separator"></div>
-        <div class="footer-bottom">© ყველა უფლება დაცულია. ნოღოხაშის საჯარო სკოლა</div>
+            <div class="footer-bottom">
+                <span>© ყველა უფლება დაცულია. ნოღოხაშის საჯარო სკოლა</span>
+                <span>სსიპ ქალაქ აბაშის ნოღოხაშის საჯარო სკოლა</span>
+            </div>
+        </div>
     </footer>
-    
-    <button class="scroll-top" id="scrollTopBtn">
-        ↑
-    </button>
+
+    <button type="button" class="scroll-top" id="scrollTopBtn" aria-label="ზემოთ ასვლა">↑</button>
     <script type="module" src="../../static/js/global.js"></script>
-    <script type="module" src="../../static/js/firebase.js"></script>
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
 </body>
 </html>

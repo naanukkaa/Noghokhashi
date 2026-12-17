@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="../../static/img/gerbi.png">
+    <title>ადმინისტრატორის პანელი — ნოღოხაშის საჯარო სკოლა</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700&family=Noto+Serif+Georgian:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy-deep: #162640;
+            --navy: #315283;
+            --blue: #6c8fc4;
+            --gold: #C6A067;
+            --bg: #f6f8fb;
+            --surface: #ffffff;
+            --border: #dfe6f0;
+            --text: #1c2430;
+            --muted: #64748b;
+            --danger: #b91c1c;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: "Noto Sans Georgian", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        .hidden { display: none !important; }
+
+        /* Login Gate */
+        .login-wrap {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 100%);
+        }
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 36px 32px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+        }
+        .login-brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+        .login-brand img {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .login-brand h1 {
+            font-family: "Noto Serif Georgian", serif;
+            font-size: 18px;
+            color: var(--navy-deep);
+        }
+        .login-brand p { font-size: 13px; color: var(--muted); }
+        .login-error {
+            background: #fef2f2;
+            color: var(--danger);
+            border: 1px solid #fecaca;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 16px;
+        }
+
+        /* Dashboard Topbar */
+        .admin-topbar {
+            background: var(--navy-deep);
+            color: #fff;
+            padding: 16px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .topbar-left img { width: 40px; height: 40px; border-radius: 50%; }
+        .topbar-left h1 {
+            font-family: "Noto Serif Georgian", serif;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 13px;
+        }
+        .topbar-right a { color: #d9e3f1; text-decoration: none; }
+        .topbar-right a:hover { color: var(--gold); }
+
+        /* Main Shell */
+        .admin-shell {
+            max-width: 1180px;
+            margin: 32px auto;
+            padding: 0 24px 64px;
+        }
+        .admin-tabs {
+            display: flex;
+            gap: 8px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+        }
+        .admin-tab-btn {
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid transparent;
+            padding: 12px 20px;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--muted);
+            cursor: pointer;
+            transition: color 0.2s, border-color 0.2s;
+        }
+        .admin-tab-btn.active {
+            color: var(--navy);
+            border-bottom-color: var(--gold);
+        }
+        .admin-tab-panel { display: none; }
+        .admin-tab-panel.active { display: block; }
+
+        .admin-grid {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 28px;
+            align-items: start;
+        }
+        .panel-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 24px;
+        }
+        .panel-card h3 {
+            font-family: "Noto Serif Georgian", serif;
+            font-size: 18px;
+            color: var(--navy-deep);
+            margin-bottom: 18px;
+        }
+
+        /* Forms */
+        .form-group { margin-bottom: 14px; }
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--navy-deep);
+            margin-bottom: 6px;
+        }
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group input[type="password"],
+        .form-group input[type="number"],
+        .form-group input[type="date"],
+        .form-group input[type="file"],
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 14px;
+            color: var(--text);
+            background: #fff;
+        }
+        .form-group textarea { min-height: 100px; resize: vertical; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .image-preview {
+            width: 100%;
+            height: 160px;
+            border-radius: 8px;
+            background-size: cover;
+            background-position: center;
+            border: 1px solid var(--border);
+            margin-bottom: 14px;
+        }
+
+        /* Buttons */
+        .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+        .btn-primary, .btn-secondary, .btn-danger {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 18px;
+            border-radius: 6px;
+            border: none;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s, background 0.2s;
+        }
+        .btn-primary { background: var(--navy); color: #fff; }
+        .btn-primary:hover { background: var(--navy-deep); }
+        .btn-secondary { background: #e8eef7; color: var(--navy-deep); }
+        .btn-secondary:hover { background: #d9e3f1; }
+        .btn-danger { background: #fee2e2; color: var(--danger); }
+        .btn-danger:hover { background: #fecaca; }
+        .btn-sm { padding: 6px 12px; font-size: 12px; }
+        .btn-full { width: 100%; }
+
+        /* Lists */
+        .search-bar {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            margin-bottom: 16px;
+            font-family: inherit;
+            font-size: 14px;
+        }
+        .admin-list { display: flex; flex-direction: column; gap: 14px; }
+        .admin-empty { color: var(--muted); font-size: 14px; padding: 12px 0; }
+        .admin-item-card {
+            display: grid;
+            grid-template-columns: 96px 1fr auto;
+            gap: 16px;
+            align-items: center;
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: #fff;
+        }
+        .admin-item-thumb {
+            width: 96px;
+            height: 72px;
+            border-radius: 6px;
+            overflow: hidden;
+            background: #eef2f8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            color: var(--muted);
+        }
+        .admin-item-thumb img { width: 100%; height: 100%; object-fit: cover; }
+        .admin-item-date { font-size: 12px; color: var(--muted); }
+        .admin-item-info h4 { font-size: 15px; color: var(--navy-deep); margin: 2px 0 4px; }
+        .admin-item-info p {
+            font-size: 13px;
+            color: var(--muted);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .admin-item-actions { display: flex; flex-direction: column; gap: 6px; }
+
+        /* Gallery Grid */
+        .admin-gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 14px;
+        }
+        .admin-gallery-card {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            background: #fff;
+        }
+        .admin-gallery-card img { width: 100%; height: 140px; object-fit: cover; display: block; }
+        .admin-gallery-meta {
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        /* Clubs */
+        .admin-club-card {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+            background: #fff;
+        }
+        .admin-club-top {
+            display: grid;
+            grid-template-columns: 72px 1fr auto;
+            gap: 14px;
+            align-items: center;
+        }
+        .admin-club-photos-bar {
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+        }
+        .admin-club-photos-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--navy-deep);
+        }
+        .admin-club-photos-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .admin-club-photo-tile {
+            position: relative;
+            width: 72px;
+            height: 72px;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        .admin-club-photo-tile img { width: 100%; height: 100%; object-fit: cover; }
+        .tile-delete-btn {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(185, 28, 28, 0.9);
+            color: #fff;
+            font-size: 13px;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        /* Action Loader */
+        .action-loader {
+            position: fixed;
+            inset: 0;
+            background: rgba(22, 38, 64, 0.55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.2s, visibility 0.2s;
+            z-index: 9999;
+        }
+        .action-loader.show { opacity: 1; visibility: visible; }
+        .action-loader-box {
+            background: #fff;
+            padding: 28px 32px;
+            border-radius: 10px;
+            text-align: center;
+            max-width: 320px;
+            width: 90%;
+        }
+        .spinner {
+            width: 38px;
+            height: 38px;
+            border: 3px solid #d9e3f1;
+            border-top-color: var(--navy);
+            border-radius: 50%;
+            margin: 0 auto 14px;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        @media (max-width: 900px) {
+            .admin-grid { grid-template-columns: 1fr; }
+            .admin-item-card, .admin-club-top { grid-template-columns: 1fr; }
+            .admin-item-actions { flex-direction: row; }
+        }
+    </style>
+</head>
+<body>
+    <!-- ACTION LOADER -->
+    <div class="action-loader" id="actionLoader">
+        <div class="action-loader-box">
+            <div class="spinner"></div>
+            <h3 id="actionLoaderTitle">გთხოვთ, დაელოდოთ...</h3>
+            <p id="actionLoaderText">მოქმედება სრულდება</p>
+        </div>
+    </div>
+
+    <!-- LOGIN VIEW -->
+    <section class="login-wrap" id="adminLoginSection">
+        <div class="login-card">
+            <div class="login-brand">
+                <img src="../../static/img/gerbi.png" alt="გერბი">
+                <div>
+                    <h1>ადმინისტრატორის პანელი</h1>
+                    <p>ნოღოხაშის საჯარო სკოლა</p>
+                </div>
+            </div>
+            <div class="login-error hidden" id="loginError"></div>
+            <form id="adminLoginForm">
+                <div class="form-group">
+                    <label for="loginEmail">ელ-ფოსტა</label>
+                    <input type="email" id="loginEmail" required autocomplete="email">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">პაროლი</label>
+                    <input type="password" id="loginPassword" required autocomplete="current-password">
+                </div>
+                <button type="submit" class="btn-primary btn-full">შესვლა</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- DASHBOARD VIEW -->
+    <div id="adminDashboardSection" class="hidden">
+        <header class="admin-topbar">
+            <div class="topbar-left">
+                <img src="../../static/img/gerbi.png" alt="გერბი">
+                <h1>სკოლის მართვის პანელი</h1>
+            </div>
+            <div class="topbar-right">
+                <span id="adminUserEmail"></span>
+                <a href="../../index.html">საიტზე გადასვლა</a>
+                <button type="button" class="btn-secondary btn-sm" id="adminLogoutBtn">გასვლა</button>
+            </div>
+        </header>
+
+        <main class="admin-shell">
+            <div class="admin-tabs">
+                <button type="button" class="admin-tab-btn active" data-tab="tabNews">სიახლეები</button>
+                <button type="button" class="admin-tab-btn" data-tab="tabGallery">გალერეა</button>
+                <button type="button" class="admin-tab-btn" data-tab="tabClubs">წრეები / კლუბები</button>
+            </div>
+
+            <!-- NEWS TAB -->
+            <section class="admin-tab-panel active" id="tabNews">
+                <div class="admin-grid">
+                    <div class="panel-card">
+                        <h3 id="newsFormHeading">ახალი სიახლის დამატება</h3>
+                        <form id="newsForm">
+                            <input type="hidden" id="newsId">
+                            <div class="form-group">
+                                <label for="newsTitle">სათაური</label>
+                                <input type="text" id="newsTitle" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="newsDate">თარიღი</label>
+                                <input type="date" id="newsDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="newsDesc">აღწერა</label>
+                                <textarea id="newsDesc" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="newsImage">სურათი</label>
+                                <input type="file" id="newsImage" accept="image/*">
+                            </div>
+                            <div class="image-preview hidden" id="newsImagePreview"></div>
+                            <div class="btn-row">
+                                <button type="submit" class="btn-primary">შენახვა</button>
+                                <button type="button" class="btn-secondary hidden" id="newsCancelBtn">გაუქმება</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="panel-card">
+                        <h3>არსებული სიახლეები</h3>
+                        <input type="text" class="search-bar" id="newsSearchInput" placeholder="ძებნა სათაურით ან აღწერით...">
+                        <div class="admin-list" id="adminNewsList"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- GALLERY TAB -->
+            <section class="admin-tab-panel" id="tabGallery">
+                <div class="admin-grid">
+                    <div class="panel-card">
+                        <h3>ფოტოს დამატება</h3>
+                        <form id="galleryForm">
+                            <div class="form-group">
+                                <label for="galleryImage">აირჩიეთ სურათი</label>
+                                <input type="file" id="galleryImage" accept="image/*" required>
+                            </div>
+                            <div class="image-preview hidden" id="galleryPreview"></div>
+                            <div class="form-group">
+                                <label for="galleryCaption">წარწერა (არასავალდებულო)</label>
+                                <input type="text" id="galleryCaption" placeholder="მაგ: სასწავლო წლის გახსნა">
+                            </div>
+                            <div class="form-group">
+                                <label for="galleryDate">თარიღი</label>
+                                <input type="date" id="galleryDate" required>
+                            </div>
+                            <button type="submit" class="btn-primary">ატვირთვა</button>
+                        </form>
+                    </div>
+                    <div class="panel-card">
+                        <h3>გალერეის ფოტოები</h3>
+                        <div class="admin-gallery-grid" id="adminGalleryList"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CLUBS TAB -->
+            <section class="admin-tab-panel" id="tabClubs">
+                <div class="admin-grid">
+                    <div class="panel-card">
+                        <h3 id="clubFormHeading">ახალი კლუბის დამატება</h3>
+                        <form id="clubForm">
+                            <input type="hidden" id="clubId">
+                            <div class="form-group">
+                                <label for="clubName">დასახელება</label>
+                                <input type="text" id="clubName" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="clubDirection">მიმართულება</label>
+                                    <input type="text" id="clubDirection">
+                                </div>
+                                <div class="form-group">
+                                    <label for="clubStudents">მოსწავლეების რაოდენობა</label>
+                                    <input type="number" id="clubStudents" min="0">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="clubTeacher">ხელმძღვანელი</label>
+                                    <input type="text" id="clubTeacher">
+                                </div>
+                                <div class="form-group">
+                                    <label for="clubSortOrder">რიგითობა</label>
+                                    <input type="number" id="clubSortOrder" value="0">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="clubDescription">აღწერა</label>
+                                <textarea id="clubDescription"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="clubActivities">ძირითადი აქტივობები (თითო ხაზზე თითო)</label>
+                                <textarea id="clubActivities"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="clubLogo">კლუბის ლოგო / მთავარი ფოტო</label>
+                                <input type="file" id="clubLogo" accept="image/*">
+                            </div>
+                            <div class="image-preview hidden" id="clubLogoPreview"></div>
+                            <div class="btn-row">
+                                <button type="submit" class="btn-primary">შენახვა</button>
+                                <button type="button" class="btn-secondary hidden" id="clubCancelBtn">გაუქმება</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="panel-card">
+                        <h3>არსებული კლუბები და შეხვედრების ფოტოები</h3>
+                        <div class="admin-list" id="adminClubsList"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script type="module" src="../../static/js/admin-panel.js"></script>
+</body>
+</html>

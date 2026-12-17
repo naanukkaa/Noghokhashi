@@ -1,494 +1,522 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ka">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/png" href="../static/img/gerbi.png">
-    <title>ნოღოხაშის საჯარო სკოლა</title>
-    <link rel="stylesheet" href="../static/css/reset.css">
-    <link rel="stylesheet" href="../static/css/global.css">
-    <link rel="stylesheet" href="../static/css/personal.css">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"rel="stylesheet"/>
+    <title>პერსონალი — ნოღოხაშის საჯარო სკოლა</title>
 
-    <!-- fonts -->
-     <link rel="stylesheet" href="https://cdn.web-fonts.ge/fonts/bpg-banner-caps/css/bpg-banner-caps.min.css">
-     <link rel="stylesheet" href="https://cdn.web-fonts.ge/fonts/bpg-rioni-arial/css/bpg-rioni-arial.min.css">
-
-     <!-- Slick CSS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css"/>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css"/>
-
+    <link rel="stylesheet" href="../static/css/tokens.css">
+    <link rel="stylesheet" href="../static/css/base.css">
+    <link rel="stylesheet" href="../static/css/components.css">
+    <link rel="stylesheet" href="../static/css/pages.css">
 </head>
 <body>
     <div id="pageLoader" class="page-loader">
         <div class="loader-wrapper">
-
-            <div class="loader-visual">
-                <img src="../static/img/animation.gif" class="loader-gif" alt="loading">
-
-                <div class="loader-circles">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </div>
-            </div>
-
+            <img src="../static/img/gerbi.png" class="loader-crest" alt="ნოღოხაშის საჯარო სკოლა">
             <p class="loader-text">იტვირთება...</p>
-
         </div>
     </div>
-    <div class="header-hover-zone"></div>
+
     <header class="main-navbar">
         <div class="nav-container">
             <a href="../index.html" class="logo-container">
-                <img src="../static/img/gerbi.png" alt="gerbi" class="logo">
+                <img src="../static/img/gerbi.png" alt="სკოლის გერბი" class="logo">
                 <div class="school-name">ნოღოხაშის საჯარო სკოლა</div>
             </a>
-            <div class="burger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
+
+            <button type="button" class="burger" aria-label="მენიუს გახსნა" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+
             <nav class="menu">
                 <div class="dropdown">
-                        <a href="#" class="dropdown-link">ჩვენს შესახებ</a>
-                        <div class="dropdown-menu">
-                            <a href="our-school/istoria.html">ისტორია</a>
-                            <a href="our-school/misia-xedva.html">მისია და ხედვა</a>
-                            <a href="our-school/struqtura.html">სტრუქტურა</a>
-                            <a href="our-school/dokumentebi.html">იურიდიული დოკუმენტები</a>
-                            <a href="our-school/strategiuli.html">სტრატეგიული გეგმა</a>
-                            <a href="our-school/biujeti.html">ბიუჯეტი</a>
-                            <a href="our-school/infrastruqtura.html">ინფრასტრუქტურა</a>
+                    <a href="#" class="dropdown-link">ჩვენს შესახებ <span class="dropdown-chevron">▼</span></a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-inner">
+                            <div class="dropdown-intro">
+                                <p class="dropdown-intro-label">ინსტიტუციური პროფილი</p>
+                                <h3 class="dropdown-intro-title">ჩვენს შესახებ</h3>
+                                <p class="dropdown-intro-text">სსიპ ქალაქ აბაშის ნოღოხაშის საჯარო სკოლის ისტორია, მმართველობა, სტრატეგიული განვითარება და ოფიციალური დოკუმენტაცია.</p>
+                            </div>
+                            <div class="dropdown-links-grid">
+                                <a href="our-school/istoria.html">ისტორია</a>
+                                <a href="our-school/misia-xedva.html">მისია და ხედვა</a>
+                                <a href="our-school/struqtura.html">სტრუქტურა</a>
+                                <a href="our-school/dokumentebi.html">იურიდიული დოკუმენტები</a>
+                                <a href="our-school/strategiuli.html">სტრატეგიული გეგმა</a>
+                                <a href="our-school/biujeti.html">ბიუჯეტი</a>
+                                <a href="our-school/infrastruqtura.html">ინფრასტრუქტურა</a>
+                            </div>
                         </div>
                     </div>
+                </div>
 
-                    <div class="dropdown">
-                        <a href="#" class="dropdown-link active">სასწავლო პროცესი</a>
-                        <div class="dropdown-menu">
-                            <a href="personal.html" class="active">პერსონალი</a>
-                            <a href="studying-process/wreebi.html">წრეები/კლუბები</a>
-                            <a href="studying-process/migeba-mobiloba.html">მიღება და მობილობა</a>
-                            <a href="studying-process/registracia.html">სკოლაში რეგისტრაცია</a>
-                        
+                <div class="dropdown">
+                    <a href="#" class="dropdown-link active">სასწავლო პროცესი <span class="dropdown-chevron">▼</span></a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-inner">
+                            <div class="dropdown-intro">
+                                <p class="dropdown-intro-label">აკადემიური ცხოვრება</p>
+                                <h3 class="dropdown-intro-title">სასწავლო პროცესი</h3>
+                                <p class="dropdown-intro-text">პედაგოგიური გუნდი, მოსწავლეთა წრეები და კლუბები, სკოლაში რეგისტრაციისა და მობილობის წესები.</p>
+                            </div>
+                            <div class="dropdown-links-grid">
+                                <a href="personal.html" class="active">პერსონალი</a>
+                                <a href="studying-process/wreebi.html">წრეები/კლუბები</a>
+                                <a href="studying-process/migeba-mobiloba.html">მიღება და მობილობა</a>
+                                <a href="studying-process/registracia.html">სკოლაში რეგისტრაცია</a>
+                            </div>
                         </div>
                     </div>
+                </div>
 
-                    <a href="library/debuleba.html">ბიბლიოთეკა</a>
-                    <a href="news.html">სიახლეები</a>
-                    <a href="gallery.html">გალერეა</a>
-                    <a href="contact.html">კონტაქტი</a>
-
+                <a href="library/debuleba.html">ბიბლიოთეკა</a>
+                <a href="news.html">სიახლეები</a>
+                <a href="gallery.html">გალერეა</a>
+                <a href="contact.html">კონტაქტი</a>
             </nav>
         </div>
     </header>
-    
+
     <main>
-        <div class="main-content">
-            <p class="main-p">სასწავლო პროცესი > პერსონალი</p>
-        </div>
-            <div class="hero-banner fade-in">
-                <img src="../static/img/personal.jpg" alt="სკოლის ბანერი" class="hero-img">
+        <section class="page-hero">
+            <div class="site-container">
+                <nav class="breadcrumbs" aria-label="გზამკვლევი">
+                    <a href="../index.html">მთავარი</a>
+                    <span>/</span>
+                    <span>სასწავლო პროცესი</span>
+                    <span>/</span>
+                    <span>პერსონალი</span>
+                </nav>
+                <h1>პერსონალი</h1>
+                <p class="page-lead">ნოღოხაშის საჯარო სკოლის დირექცია, ადმინისტრაცია, სამეურვეო საბჭო და პედაგოგიური კოლექტივი.</p>
             </div>
-        <div class="container">
-            
+        </section>
 
-            <div class="featured-teacher fade-in">
-                <div class="featured-teacher-image"></div>
-                <div class="featured-teacher-info">
-                    <h2 class="featured-teacher-name">ნოღოხაშის საჯარო სკოლის დირექტორი - <br>ასმათ აბულაძე</h2>
-                    <p class="featured-teacher-desc">სტატუსი : უფროსი მასწავლებელი. <br> საგანი : სამოქალაქო განათლება, ქართული ენა. <br> ნომერი : 577559345 <br> მაილი : abuladze.asmat4@teachers.gov.ge</p>
+        <img src="../static/img/personal.jpg" alt="ნოღოხაშის საჯარო სკოლის პერსონალი" class="staff-hero-photo fade-in">
+
+        <section class="page-section">
+            <div class="site-container">
+                <!-- Director Spotlight -->
+                <div class="director-spotlight fade-in">
+                    <div>
+                        <span class="director-label">სკოლის დირექტორი</span>
+                        <h2 class="director-name">ასმათ აბულაძე</h2>
+                        <p class="staff-role">უფროსი მასწავლებელი • სამოქალაქო განათლება, ქართული ენა</p>
+                    </div>
+                    <div class="director-meta">
+                        <p><strong>სტატუსი:</strong> უფროსი მასწავლებელი</p>
+                        <p><strong>საგანი:</strong> სამოქალაქო განათლება, ქართული ენა</p>
+                        <p><strong>ტელეფონი:</strong> <a href="#" onclick="confirmCall('+995577559345'); return false;">577 55 93 45</a></p>
+                        <p><strong>ელ-ფოსტა:</strong> <a href="mailto:abuladze.asmat4@teachers.gov.ge">abuladze.asmat4@teachers.gov.ge</a></p>
+                    </div>
+                </div>
+
+                <!-- დირექცია -->
+                <div class="staff-group fade-in">
+                    <div class="staff-group-header">
+                        <h2>დირექცია</h2>
+                    </div>
+                    <div class="staff-grid">
+                        <article class="staff-card">
+                            <h3 class="staff-name">ასმათ აბულაძე</h3>
+                            <p class="staff-role">დირექტორი</p>
+                            <div class="staff-contact">
+                                <a href="#" onclick="confirmCall('+995577559345'); return false;">577 55 93 45</a>
+                                <a href="mailto:abuladze.asmat4@teachers.gov.ge">abuladze.asmat4@teachers.gov.ge</a>
+                            </div>
+                        </article>
+                        <article class="staff-card">
+                            <h3 class="staff-name">ფატიმა ჟვანია</h3>
+                            <p class="staff-role">ბუღალტერი</p>
+                            <div class="staff-contact">
+                                <a href="#" onclick="confirmCall('+995577621722'); return false;">577 62 17 22</a>
+                                <a href="mailto:zhvania.patima@teachers.gov.ge">zhvania.patima@teachers.gov.ge</a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- ადმინისტრაცია -->
+                <div class="staff-group fade-in">
+                    <div class="staff-group-header">
+                        <h2>ადმინისტრაცია</h2>
+                    </div>
+                    <div class="staff-grid">
+                        <article class="staff-card">
+                            <h3 class="staff-name">იამზე გაბელაია</h3>
+                            <p class="staff-role">ბიბლიოთეკარი</p>
+                            <div class="staff-contact">
+                                <a href="#" onclick="confirmCall('+995577953161'); return false;">577 95 31 61</a>
+                                <a href="mailto:gabelaia.iamze@teachers.gov.ge">gabelaia.iamze@teachers.gov.ge</a>
+                            </div>
+                        </article>
+                        <article class="staff-card">
+                            <h3 class="staff-name">ნათია ადეიშვილი</h3>
+                            <p class="staff-role">საინფორმაციო მენეჯერი</p>
+                            <div class="staff-contact">
+                                <a href="#" onclick="confirmCall('+995577540085'); return false;">577 54 00 85</a>
+                                <a href="mailto:adeishvili.natia6@teachers.gov.ge">adeishvili.natia6@teachers.gov.ge</a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- სამეურვეო საბჭო -->
+                <div class="staff-group fade-in">
+                    <div class="staff-group-header">
+                        <h2>სამეურვეო საბჭო</h2>
+                    </div>
+                    <div class="staff-grid">
+                        <article class="staff-card">
+                            <h3 class="staff-name">ეკატერინე ძველაია</h3>
+                            <p class="staff-role">თავმჯდომარე</p>
+                            <div class="staff-contact">
+                                <a href="#" onclick="confirmCall('+995577621762'); return false;">577 62 17 62</a>
+                            </div>
+                        </article>
+                        <article class="staff-card">
+                            <h3 class="staff-name">თეა კაჭარავა</h3>
+                            <p class="staff-role">მდივანი</p>
+                            <div class="staff-contact">
+                                <a href="#" onclick="confirmCall('+995571136050'); return false;">577 13 60 50</a>
+                            </div>
+                        </article>
+                        <article class="staff-card">
+                            <h3 class="staff-name">ნინო თედორაძე</h3>
+                            <p class="staff-role">სამეურვეო საბჭოს წევრი</p>
+                            <div class="staff-contact">
+                                <a href="#" onclick="confirmCall('+995577073869'); return false;">577 07 38 69</a>
+                            </div>
+                        </article>
+                        <article class="staff-card">
+                            <h3 class="staff-name">ირმა გვაზავა</h3>
+                            <p class="staff-role">სამეურვეო საბჭოს წევრი</p>
+                            <div class="staff-contact">
+                                <a href="#" onclick="confirmCall('+995577671720'); return false;">577 67 17 20</a>
+                            </div>
+                        </article>
+                        <article class="staff-card">
+                            <h3 class="staff-name">ნათელა ახობაძე</h3>
+                            <p class="staff-role">სამეურვეო საბჭოს წევრი</p>
+                            <div class="staff-contact">
+                                <a href="#" onclick="confirmCall('+995577789774'); return false;">577 78 97 74</a>
+                            </div>
+                        </article>
+                        <article class="staff-card">
+                            <h3 class="staff-name">თამთა პაპავა</h3>
+                            <p class="staff-role">სამეურვეო საბჭოს წევრი</p>
+                            <div class="staff-contact">
+                                <a href="#" onclick="confirmCall('+995579039725'); return false;">579 03 97 25</a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- აკადემიური პერსონალი -->
+                <div class="staff-group fade-in">
+                    <div class="staff-group-header">
+                        <h2>აკადემიური პერსონალი</h2>
+                    </div>
+                    <div class="staff-grid">
+                        <article class="staff-card">
+                            <h3 class="staff-name">თათია ხინტკირია</h3>
+                            <p class="staff-role">დაწყებითი</p>
+                            <div class="staff-contact">
+                                <a href="#" onclick="confirmCall('+995577953167'); return false;">577 95 31 67</a>
+                                <a href="mailto:khintkiria.tatia@teachers.gov.ge">khintkiria.tatia@teachers.gov.ge</a>
+                            </div>
+                        </article>
+                        <article class="staff-card">
+                            <h3 class="staff-name">ირმა გვაზავა</h3>
+                            <p class="staff-role">დაწყებითი</p>
+                            <div class="staff-contact">
+                                <a href="#" onclick="confirmCall('+995577671720'); return false;">577 67 17 20</a>
+                                <a href="mailto:gvazava.irma1@teachers.gov.ge">gvazava.irma1@teachers.gov.ge</a>
+                            </div>
+                        </article>
+                        <article class="staff-card">
+                            <h3 class="staff-name">დარეჯან ცომაია</h3>
+                            <p class="staff-role">დაწყებითი</p>
+                            <div class="staff-contact">
+                                <a href="#" onclick="confirmCall('+995577953140'); return false;">577 95 31 40</a>
+                                <a href="mailto:tsomaia.darejani@teachers.gov.ge">tsomaia.darejani@teachers.gov.ge</a>
+                            </div>
+                        </article>
+                        <article class="staff-card">
+                            <h3 class="staff-name">მაია გორდეზიანი</h3>
+                            <p class="staff-role">მათემატიკა</p>
+                            <div class="staff-contact">
+                                <a href="#" onclick="confirmCall('+995577958313'); return false;">577 95 83 13</a>
+                                <a href="mailto:gordeziani.maia@teachers.gov.ge">gordeziani.maia@teachers.gov.ge</a>
+                            </div>
+                        </article>
+                        <article class="staff-card">
+                            <h3 class="staff-name">ანნა გოგონაია</h3>
+                            <p class="staff-role">ბუნება, ბიოლოგია</p>
+                            <div class="staff-contact">
+                                <a href="#" onclick="confirmCall('+995577953134'); return false;">577 95 31 34</a>
+                                <a href="mailto:gogonaia.anna@teachers.gov.ge">gogonaia.anna@teachers.gov.ge</a>
+                            </div>
+                        </article>
+                        <article class="staff-card">
+                            <h3 class="staff-name">დავით კაჭარავა</h3>
+                            <p class="staff-role">ფიზიკა, მათემატიკა</p>
+                            <div class="staff-contact">
+                                <a href="#" onclick="confirmCall('+995577953267'); return false;">577 95 32 67</a>
+                                <a href="mailto:kacharava.daviti@teachers.gov.ge">kacharava.daviti@teachers.gov.ge</a>
+                            </div>
+                        </article>
+                        <article class="staff-card">
+                            <h3 class="staff-name">თამთა ძველაია</h3>
+                            <p class="staff-role">ფიზიკური აღზრდა</p>
+                            <div class="staff-contact">
+                                <a href="#" onclick="confirmCall('+995577073863'); return false;">577 07 38 63</a>
+                                <a href="mailto:dzvelia.tamta@teachers.gov.ge">dzvelia.tamta@teachers.gov.ge</a>
+                            </div>
+                        </article>
+                        <article class="staff-card">
+                            <h3 class="staff-name">ლელა ჟორჟოლიანი</h3>
+                            <p class="staff-role">ქიმია</p>
+                            <div class="staff-contact">
+                                <a href="#" onclick="confirmCall('+995577953256'); return false;">577 95 32 56</a>
+                                <a href="mailto:zhorzholiani.lela1@teachers.gov.ge">zhorzholiani.lela1@teachers.gov.ge</a>
+                            </div>
+                        </article>
+                        <article class="staff-card">
+                            <h3 class="staff-name">ნაზი ქირია</h3>
+                            <p class="staff-role">სპეციალური მასწავლებელი</p>
+                            <div class="staff-contact">
+                                <a href="#" onclick="confirmCall('+995577406531'); return false;">577 40 65 31</a>
+                                <a href="mailto:kiria.nazi@teachers.gov.ge">kiria.nazi@teachers.gov.ge</a>
+                            </div>
+                        </article>
+                        <article class="staff-card">
+                            <h3 class="staff-name">ასმათ აბულაძე</h3>
+                            <p class="staff-role">სამოქალაქო განათლება, ქართული ენა</p>
+                            <div class="staff-contact">
+                                <a href="#" onclick="confirmCall('+995577559345'); return false;">577 55 93 45</a>
+                                <a href="mailto:abuladze.asmat4@teachers.gov.ge">abuladze.asmat4@teachers.gov.ge</a>
+                            </div>
+                        </article>
+                        <article class="staff-card">
+                            <h3 class="staff-name">ბელა კუჭუხიძე</h3>
+                            <p class="staff-role">ისტორია, სამოქალაქო განათლება</p>
+                            <div class="staff-contact">
+                                <a href="#" onclick="confirmCall('+995577953147'); return false;">577 95 31 47</a>
+                                <a href="mailto:kuchukhidze.bela@teachers.gov.ge">kuchukhidze.bela@teachers.gov.ge</a>
+                            </div>
+                        </article>
+                        <article class="staff-card">
+                            <h3 class="staff-name">ეკატერინე ძველაია</h3>
+                            <p class="staff-role">მუსიკა</p>
+                            <div class="staff-contact">
+                                <a href="#" onclick="confirmCall('+995577621762'); return false;">577 62 17 62</a>
+                                <a href="mailto:dzvelia.ekaterine@teachers.gov.ge">dzvelia.ekaterine@teachers.gov.ge</a>
+                            </div>
+                        </article>
+                        <article class="staff-card">
+                            <h3 class="staff-name">ნატალია გელიტაშვილი</h3>
+                            <p class="staff-role">კომპიუტერული ტექნოლოგიები</p>
+                            <div class="staff-contact">
+                                <a href="#" onclick="confirmCall('+995577621727'); return false;">577 62 17 27</a>
+                                <a href="mailto:gelitashvili.natalia@teachers.gov.ge">gelitashvili.natalia@teachers.gov.ge</a>
+                            </div>
+                        </article>
+                        <article class="staff-card">
+                            <h3 class="staff-name">ეკატერინე რუსია</h3>
+                            <p class="staff-role">ქართული ენა და ლიტერატურა</p>
+                            <div class="staff-contact">
+                                <a href="#" onclick="confirmCall('+995577158215'); return false;">577 15 82 15</a>
+                                <a href="mailto:rusia.ekaterine@teachers.gov.ge">rusia.ekaterine@teachers.gov.ge</a>
+                            </div>
+                        </article>
+                        <article class="staff-card">
+                            <h3 class="staff-name">ფატიმა ჟვანია</h3>
+                            <p class="staff-role">მათემატიკა</p>
+                            <div class="staff-contact">
+                                <a href="#" onclick="confirmCall('+995577621722'); return false;">577 62 17 22</a>
+                                <a href="mailto:zhvania.patima@teachers.gov.ge">zhvania.patima@teachers.gov.ge</a>
+                            </div>
+                        </article>
+                        <article class="staff-card">
+                            <h3 class="staff-name">ჟანა კუპრავა</h3>
+                            <p class="staff-role">გეოგრაფია</p>
+                            <div class="staff-contact">
+                                <a href="#" onclick="confirmCall('+995577621725'); return false;">577 62 17 25</a>
+                                <a href="mailto:kuprava.zhana@teachers.gov.ge">kuprava.zhana@teachers.gov.ge</a>
+                            </div>
+                        </article>
+                        <article class="staff-card">
+                            <h3 class="staff-name">მალინა გაბელაია</h3>
+                            <p class="staff-role">სახვითი და გამოყენებითი ხელოვნება</p>
+                            <div class="staff-contact">
+                                <a href="#" onclick="confirmCall('+995577953146'); return false;">577 95 31 46</a>
+                                <a href="mailto:gabelaia.malina@teachers.gov.ge">gabelaia.malina@teachers.gov.ge</a>
+                            </div>
+                        </article>
+                        <article class="staff-card">
+                            <h3 class="staff-name">მარინა ჯიქია</h3>
+                            <p class="staff-role">ინგლისური ენა</p>
+                            <div class="staff-contact">
+                                <a href="#" onclick="confirmCall('+995577621761'); return false;">577 62 17 61</a>
+                                <a href="mailto:jikia.marina1@teachers.gov.ge">jikia.marina1@teachers.gov.ge</a>
+                            </div>
+                        </article>
+                        <article class="staff-card">
+                            <h3 class="staff-name">მზექალა ქოიავა</h3>
+                            <p class="staff-role">ინგლისური ენა</p>
+                            <div class="staff-contact">
+                                <a href="#" onclick="confirmCall('+995571221940'); return false;">571 22 19 40</a>
+                                <a href="mailto:koiava.mzekala@teachers.gov.ge">koiava.mzekala@teachers.gov.ge</a>
+                            </div>
+                        </article>
+                        <article class="staff-card">
+                            <h3 class="staff-name">ნინო თედორაძე</h3>
+                            <p class="staff-role">რუსული ენა</p>
+                            <div class="staff-contact">
+                                <a href="#" onclick="confirmCall('+995577073869'); return false;">577 07 38 69</a>
+                                <a href="mailto:tedoradze.nino@teachers.gov.ge">tedoradze.nino@teachers.gov.ge</a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- შტატგარეშე მომსახურე პერსონალი -->
+                <div class="staff-group fade-in">
+                    <div class="staff-group-header">
+                        <h2>შტატგარეშე მომსახურე პერსონალი</h2>
+                    </div>
+                    <div class="staff-grid">
+                        <article class="staff-card">
+                            <h3 class="staff-name">ნანა მიქაძე</h3>
+                            <p class="staff-role">სკოლის ექიმი</p>
+                            <div class="staff-contact">
+                                <a href="#" onclick="confirmCall('+995551072521'); return false;">551 07 25 21</a>
+                                <a href="mailto:mikadze.nana4@teachers.gov.ge">mikadze.nana4@teachers.gov.ge</a>
+                            </div>
+                        </article>
+                        <article class="staff-card">
+                            <h3 class="staff-name">გია ბოკუჩავა</h3>
+                            <p class="staff-role">დარაჯი</p>
+                            <div class="staff-contact">
+                                <a href="#" onclick="confirmCall('+995579970557'); return false;">579 97 05 57</a>
+                                <a href="mailto:bokuchava.gia@teachers.gov.ge">bokuchava.gia@teachers.gov.ge</a>
+                            </div>
+                        </article>
+                        <article class="staff-card">
+                            <h3 class="staff-name">ზურაბ ჟვანია</h3>
+                            <p class="staff-role">დარაჯი</p>
+                            <div class="staff-contact">
+                                <a href="#" onclick="confirmCall('+995598926602'); return false;">598 92 66 02</a>
+                                <a href="mailto:zhvania.zurabi1@teachers.gov.ge">zhvania.zurabi1@teachers.gov.ge</a>
+                            </div>
+                        </article>
+                        <article class="staff-card">
+                            <h3 class="staff-name">დავით კაჭარავა</h3>
+                            <p class="staff-role">ცეცხლფარეში</p>
+                            <div class="staff-contact">
+                                <a href="#" onclick="confirmCall('+995599436076'); return false;">599 43 60 76</a>
+                                <a href="mailto:kacharava.davit9@teachers.gov.ge">kacharava.davit9@teachers.gov.ge</a>
+                            </div>
+                        </article>
+                        <article class="staff-card">
+                            <h3 class="staff-name">დარეჯან ჩხეტია</h3>
+                            <p class="staff-role">დამლაგებელი</p>
+                            <div class="staff-contact">
+                                <a href="#" onclick="confirmCall('+995598128036'); return false;">598 12 80 36</a>
+                                <a href="mailto:chkhetia.darejani@teachers.gov.ge">chkhetia.darejani@teachers.gov.ge</a>
+                            </div>
+                        </article>
+                        <article class="staff-card">
+                            <h3 class="staff-name">ირმა ბოკუჩავა</h3>
+                            <p class="staff-role">დამლაგებელი</p>
+                            <div class="staff-contact">
+                                <a href="#" onclick="confirmCall('+995574510241'); return false;">574 51 02 41</a>
+                                <a href="mailto:bokuchava.irma@teachers.gov.ge">bokuchava.irma@teachers.gov.ge</a>
+                            </div>
+                        </article>
+                    </div>
                 </div>
             </div>
-
-            <section class="teachers-section fade-in">
-                <h2 class="teachers-heading">დირექცია</h2>
-                <div class="teachers-grid">
-                    <div class="teacher-card">
-                        <div class="teacher-card-image direqtori">
-                            <div class="teacher-name-overlay">ასმათ აბულაძე</div>
-                        </div>
-                        <div class="teacher-card-body">
-                            <p class="teacher-desc">როლი : დირექტორი. <br> <a href="#" class="numb link" onclick="confirmCall('+995577559345')"> ნომერი : 577 55 93 45 </a><br> მაილი : abuladze.asmat4@teachers.gov.ge</p>
-                        </div>
-                    </div>
-                    <div class="teacher-card">
-                        <div class="teacher-card-image">
-                            <div class="teacher-name-overlay">ფატიმა ჟვანია</div>
-                        </div>
-                        <div class="teacher-card-body">
-                            <p class="teacher-desc">როლი : ბუღალტერი. <br> <a href="#" class="numb link" onclick="confirmCall('+995577621722')"> ნომერი : 577 62 17 22 </a><br> მაილი : zhvania.patima@teachers.gov.ge</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <section class="teachers-section fade-in">
-                <h2 class="teachers-heading">ადმინისტრაცია</h2>
-                <div class="teachers-grid">
-                    <div class="teacher-card">
-                        <div class="teacher-card-image">
-                            <div class="teacher-name-overlay">იამზე გაბელაია</div>
-                        </div>
-                        <div class="teacher-card-body">
-                            <p class="teacher-desc">როლი : ბიბლიოთეკარი. <br> <a href="#" class="numb link" onclick="confirmCall('+995577953161')"> ნომერი : 577 95 31 61 </a><br> მაილი : gabelaia.iamze@teachers.gov.ge</p>
-                        </div>
-                    </div>
-                    <div class="teacher-card">
-                        <div class="teacher-card-image">
-                            <div class="teacher-name-overlay">ნათია ადეიშვილი</div>
-                        </div>
-                        <div class="teacher-card-body">
-                            <p class="teacher-desc">როლი : საინფორმაციო მენეჯერი. <br> <a href="#" class="numb link" onclick="confirmCall('+995577540085')"> ნომერი : 577 54 00 85 </a><br> მაილი : adeishvili.natia6@teachers.gov.ge</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <section class="teachers-section fade-in">
-                <h2 class="teachers-heading">სამეურვეო საბჭო</h2>
-                <div class="teachers-grid">
-                    <div class="teacher-card">
-                        <div class="teacher-card-image">
-                            <div class="teacher-name-overlay">ეკატერინე ძველაია</div>
-                        </div>
-                        <div class="teacher-card-body">
-                            <p class="teacher-desc">როლი : თავმჯდომარე. <br><a href="#" class="numb link" onclick="confirmCall('+995577621762')"> ნომერი : 577 62 17 62 </a></p>
-                        </div>
-                    </div>
-                    <div class="teacher-card">
-                        <div class="teacher-card-image">
-                            <div class="teacher-name-overlay">თეა კაჭარავა</div>
-                        </div>
-                        <div class="teacher-card-body">
-                            <p class="teacher-desc">როლი : მდივანი. <br><a href="#" class="numb link" onclick="confirmCall('+995571136050')"> ნომერი : 577 13 60 50 </a></p>
-                        </div>
-                    </div>
-                    <div class="teacher-card">
-                        <div class="teacher-card-image">
-                            <div class="teacher-name-overlay">ნინო თედორაძე</div>
-                        </div>
-                        <div class="teacher-card-body">
-                            <p class="teacher-desc">როლი : სამეურვეო საბჭოს წევრი. <br><a href="#" class="numb link" onclick="confirmCall('+995577073869')"> ნომერი : 577 07 38 69 </a></p>
-                        </div>
-                    </div>
-                    <div class="teacher-card">
-                        <div class="teacher-card-image">
-                            <div class="teacher-name-overlay">ირმა გვაზავა</div>
-                        </div>
-                        <div class="teacher-card-body">
-                            <p class="teacher-desc">როლი: სამეურვეო საბჭოს წევრი. <br><a href="#" class="numb link" onclick="confirmCall('+995577671720')"> ნომერი : 577 67 17 20 </a></p>
-                        </div>
-                    </div>
-                    <div class="teacher-card">
-                        <div class="teacher-card-image">
-                            <div class="teacher-name-overlay">ნათელა ახობაძე</div>
-                        </div>
-                        <div class="teacher-card-body">
-                            <p class="teacher-desc">როლი : სამეურვეო საბჭოს წევრი. <br><a href="#" class="numb link" onclick="confirmCall('+995577789774')"> ნომერი : 577 78 97 74 </a></p>
-                        </div>
-                    </div>
-                    <div class="teacher-card">
-                        <div class="teacher-card-image">
-                            <div class="teacher-name-overlay">თამთა პაპავა</div>
-                        </div>
-                        <div class="teacher-card-body">
-                            <p class="teacher-desc">როლი : სამეურვეო საბჭოს წევრი. <br><a href="#" class="numb link" onclick="confirmCall('+995579039725')"> ნომერი : 579 03 97 25 </a></p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <section class="teachers-section">
-                <h2 class="teachers-heading">აკადემიური პერსონალი</h2>
-                <div class="teachers-grid">
-                    <div class="teacher-card">
-                        <div class="teacher-card-image">
-                            <div class="teacher-name-overlay">თათია ხინტკირია</div>
-                        </div>
-                        <div class="teacher-card-body">
-                            <p class="teacher-desc">საგანი : დაწყებითი. <br> <a href="#" class="numb link" onclick="confirmCall('+995577953167')"> ნომერი : 577 95 31 67 </a><br> მაილი : khintkiria.tatia@teachers.gov.ge</p>
-                        </div>
-                    </div>
-                    <div class="teacher-card">
-                        <div class="teacher-card-image">
-                            <div class="teacher-name-overlay">ირმა გვაზავა</div>
-                        </div>
-                        <div class="teacher-card-body">
-                            <p class="teacher-desc">საგანი : დაწყებითი. <br> <a href="#" class="numb link" onclick="confirmCall('+995577671720')"> ნომერი : 577 67 17 20 </a><br> მაილი : gvazava.irma1@teachers.gov.ge</p>
-                        </div>
-                    </div>
-                    <div class="teacher-card">
-                        <div class="teacher-card-image">
-                            <div class="teacher-name-overlay">დარეჯან ცომაია</div>
-                        </div>
-                        <div class="teacher-card-body">
-                            <p class="teacher-desc">საგანი : დაწყებითი. <br> <a href="#" class="numb link" onclick="confirmCall('+995577953140')"> ნომერი : 577 95 31 40 </a><br> მაილი : tsomaia.darejani@teachers.gov.ge</p>
-                        </div>
-                    </div>
-                    <div class="teacher-card">
-                        <div class="teacher-card-image">
-                            <div class="teacher-name-overlay">მაია გორდეზიანი</div>
-                        </div>
-                        <div class="teacher-card-body">
-                            <p class="teacher-desc">საგანი : მათემატიკა. <br> <a href="#" class="numb link" onclick="confirmCall('+995577958313')"> ნომერი : 577 95 83 13 </a><br> მაილი : gordeziani.maia@teachers.gov.ge</p>
-                        </div>
-                    </div>
-                    <div class="teacher-card">
-                        <div class="teacher-card-image">
-                            <div class="teacher-name-overlay">ანნა გოგონაია</div>
-                        </div>
-                        <div class="teacher-card-body">
-                            <p class="teacher-desc">საგანი : ბუნება, ბიოლოგია. <br> <a href="#" class="numb link" onclick="confirmCall('+995577953134')"> ნომერი : 577 95 31 34 </a><br> მაილი : gogonaia.anna@teachers.gov.ge</p>
-                        </div>
-                    </div>
-                    <div class="teacher-card">
-                        <div class="teacher-card-image">
-                            <div class="teacher-name-overlay">დავით კაჭარავა</div>
-                        </div>
-                        <div class="teacher-card-body">
-                            <p class="teacher-desc">საგანი : ფიზიკა, მათემატიკა. <br> <a href="#" class="numb link" onclick="confirmCall('+995577953267')"> ნომერი : 577 95 32 67 </a><br> მაილი : kacharava.daviti@teachers.gov.ge</p>
-                        </div>
-                    </div>
-                    <div class="teacher-card">
-                        <div class="teacher-card-image">
-                            <div class="teacher-name-overlay">თამთა ძველაია</div>
-                        </div>
-                        <div class="teacher-card-body">
-                            <p class="teacher-desc">საგანი : ფიზიკური აღზრდა. <br> <a href="#" class="numb link" onclick="confirmCall('+995577073863')"> ნომერი : 577 07 38 63 </a><br> მაილი : dzvelia.tamta@teachers.gov.ge</p>
-                        </div>
-                    </div>
-                    <div class="teacher-card">
-                        <div class="teacher-card-image">
-                            <div class="teacher-name-overlay">ლელა ჟორჟოლიანი</div>
-                        </div>
-                        <div class="teacher-card-body">
-                            <p class="teacher-desc">საგანი : ქიმია. <br> <a href="#" class="numb link" onclick="confirmCall('+995577953256')"> ნომერი : 577 95 32 56 </a><br> მაილი : zhorzholiani.lela1@teachers.gov.ge</p>
-                        </div>
-                    </div>
-                    <div class="teacher-card">
-                        <div class="teacher-card-image">
-                            <div class="teacher-name-overlay">ნაზი ქირია</div>
-                        </div>
-                        <div class="teacher-card-body">
-                            <p class="teacher-desc">საგანი : სპეციალური მასწავლებელი. <br> <a href="#" class="numb link" onclick="confirmCall('+995577406531')"> ნომერი : 577 40 65 31 </a><br> მაილი : kiria.nazi@teachers.gov.ge</p>
-                        </div>
-                    </div>
-                    <div class="teacher-card">
-                        <div class="teacher-card-image direqtori">
-                            <div class="teacher-name-overlay">ასმათ აბულაძე</div>
-                        </div>
-                        <div class="teacher-card-body">
-                            <p class="teacher-desc">საგანი : სამოქალაქო განათლება, ქართული ენა. <br> <a href="#" class="numb link" onclick="confirmCall('+995577559345')"> ნომერი : 577 55 93 45 </a><br> მაილი : abuladze.asmat4@teachers.gov.ge</p>
-                        </div>
-                    </div>
-                    <div class="teacher-card">
-                        <div class="teacher-card-image">
-                            <div class="teacher-name-overlay">ბელა კუჭუხიძე</div>
-                        </div>
-                        <div class="teacher-card-body">
-                            <p class="teacher-desc">საგანი : ისტორია, სამოქალაქო განათლება. <br> <a href="#" class="numb link" onclick="confirmCall('+995577953147')"> ნომერი : 577 95 31 47 </a><br> მაილი : kuchukhidze.bela@teachers.gov.ge</p>
-                        </div>
-                    </div>
-                    <div class="teacher-card">
-                        <div class="teacher-card-image">
-                            <div class="teacher-name-overlay">ეკატერინე ძველაია</div>
-                        </div>
-                        <div class="teacher-card-body">
-                            <p class="teacher-desc">საგანი : მუსიკა. <br> <a href="#" class="numb link" onclick="confirmCall('+995577621762')"> ნომერი : 577 62 17 62 </a><br> მაილი : dzvelia.ekaterine@teachers.gov.ge</p>
-                        </div>
-                    </div>
-                    <div class="teacher-card">
-                        <div class="teacher-card-image">
-                            <div class="teacher-name-overlay">ნატალია გელიტაშვილი</div>
-                        </div>
-                        <div class="teacher-card-body">
-                            <p class="teacher-desc">საგანი : კომპიუტერული ტექნოლოგიები. <br> <a href="#" class="numb link" onclick="confirmCall('+995577621727')"> ნომერი : 577 62 17 27 </a><br> მაილი : gelitashvili.natalia@teachers.gov.ge</p>
-                        </div>
-                    </div>
-                    <div class="teacher-card">
-                        <div class="teacher-card-image">
-                            <div class="teacher-name-overlay">ეკატერინე რუსია</div>
-                        </div>
-                        <div class="teacher-card-body">
-                            <p class="teacher-desc">საგანი : ქართული ენა და ლიტერატურა. <br> <a href="#" class="numb link" onclick="confirmCall('+995577158215')"> ნომერი : 577 15 82 15 </a><br> მაილი : rusia.ekaterine@teachers.gov.ge</p>
-                        </div>
-                    </div>
-                    <div class="teacher-card">
-                        <div class="teacher-card-image">
-                            <div class="teacher-name-overlay">ფატიმა ჟვანია</div>
-                        </div>
-                        <div class="teacher-card-body">
-                            <p class="teacher-desc">საგანი : მათემატიკა. <br> <a href="#" class="numb link" onclick="confirmCall('+995577621722')"> ნომერი : 577 62 17 22</a><br> მაილი : zhvania.patima@teachers.gov.ge</p>
-                        </div>
-                    </div>
-                    <div class="teacher-card">
-                        <div class="teacher-card-image">
-                            <div class="teacher-name-overlay">ჟანა კუპრავა</div>
-                        </div>
-                        <div class="teacher-card-body">
-                            <p class="teacher-desc">საგანი : გეოგრაფია. <br> <a href="#" class="numb link" onclick="confirmCall('+995577621725')"> ნომერი : 577 62 17 25 </a><br> მაილი : kuprava.zhana@teachers.gov.ge</p>
-                        </div>
-                    </div>
-                    <div class="teacher-card">
-                        <div class="teacher-card-image">
-                            <div class="teacher-name-overlay">მალინა გაბელაია</div>
-                        </div>
-                        <div class="teacher-card-body">
-                            <p class="teacher-desc">საგანი : სახვითი და გამოყენებითი ხელოვნება. <br> <a href="#" class="numb link" onclick="confirmCall('+995577953146')"> ნომერი : 577 95 31 46 </a><br> მაილი : gabelaia.malina@teachers.gov.ge</p>
-                        </div>
-                    </div>
-                    <div class="teacher-card">
-                        <div class="teacher-card-image">
-                            <div class="teacher-name-overlay">მარინა ჯიქია</div>
-                        </div>
-                        <div class="teacher-card-body">
-                            <p class="teacher-desc">საგანი : ინგლისური ენა. <br> <a href="#" class="numb link" onclick="confirmCall('+995577621761')"> ნომერი : 577 62 17 61 </a><br> მაილი : jikia.marina1@teachers.gov.ge</p>
-                        </div>
-                    </div>
-                    <div class="teacher-card">
-                        <div class="teacher-card-image">
-                            <div class="teacher-name-overlay">მზექალა ქოიავა</div>
-                        </div>
-                        <div class="teacher-card-body">
-                            <p class="teacher-desc">საგანი : ინგლისური ენა. <br> <a href="#" class="numb link" onclick="confirmCall('+995571221940')"> ნომერი : 571 22 19 40 </a><br> მაილი : koiava.mzekala@teachers.gov.ge</p>
-                        </div>
-                    </div>
-                    
-                    <div class="teacher-card">
-                        <div class="teacher-card-image">
-                            <div class="teacher-name-overlay">ნინო თედორაძე</div>
-                        </div>
-                        <div class="teacher-card-body">
-                            <p class="teacher-desc">საგანი : რუსული ენა. <br> <a href="#" class="numb link" onclick="confirmCall('+995577073869')"> ნომერი : 577 07 38 69 </a><br> მაილი : tedoradze.nino@teachers.gov.ge</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <section class="teachers-section fade-in">
-                <h2 class="teachers-heading">შტატგარეშე მომსახურე პერსონალი</h2>
-                <div class="teachers-grid last">
-                    <div class="teacher-card">
-                        <div class="teacher-card-image">
-                            <div class="teacher-name-overlay">ნანა მიქაძე</div>
-                        </div>
-                        <div class="teacher-card-body">
-                            <p class="teacher-desc">როლი : სკოლის ექიმი. <br> <a href="#" class="numb link" onclick="confirmCall('+995551072521')"> ნომერი : 551 07 25 21 </a><br> მაილი : mikadze.nana4@teachers.gov.ge</p>
-                        </div>
-                    </div>
-                    <div class="teacher-card">
-                        <div class="teacher-card-image">
-                            <div class="teacher-name-overlay">გია ბოკუჩავა</div>
-                        </div>
-                        <div class="teacher-card-body">
-                            <p class="teacher-desc">როლი : დარაჯი. <br> <a href="#" class="numb link" onclick="confirmCall('+995579970557')"> ნომერი : 579 97 05 57 </a><br> მაილი : bokuchava.gia@teachers.gov.ge</p>
-                        </div>
-                    </div>
-                    <div class="teacher-card">
-                        <div class="teacher-card-image">
-                            <div class="teacher-name-overlay">ზურაბ ჟვანია</div>
-                        </div>
-                        <div class="teacher-card-body">
-                            <p class="teacher-desc">როლი : დარაჯი. <br> <a href="#" class="numb link" onclick="confirmCall('+995598926602')"> ნომერი : 598 92 66 02 </a><br> მაილი : zhvania.zurabi1@teachers.gov.ge</p>
-                        </div>
-                    </div>
-                    <div class="teacher-card">
-                        <div class="teacher-card-image">
-                            <div class="teacher-name-overlay">დავით კაჭარავა</div>
-                        </div>
-                        <div class="teacher-card-body">
-                            <p class="teacher-desc">როლი : ცეცხლფარეში. <br> <a href="#" class="numb link" onclick="confirmCall('+995599436076')"> ნომერი : 599 43 60 76 </a><br> მაილი : kacharava.davit9@teachers.gov.ge</p>
-                        </div>
-                    </div>
-                    <div class="teacher-card">
-                        <div class="teacher-card-image">
-                            <div class="teacher-name-overlay">დარეჯან ჩხეტია</div>
-                        </div>
-                        <div class="teacher-card-body">
-                            <p class="teacher-desc">როლი : დამლაგებელი. <br> <a href="#" class="numb link" onclick="confirmCall('+995598128036')"> ნომერი : 598 12 80 36 </a><br> მაილი : chkhetia.darejani@teachers.gov.ge</p>
-                        </div>
-                    </div>
-                    <div class="teacher-card">
-                        <div class="teacher-card-image">
-                            <div class="teacher-name-overlay">ირმა ბოკუჩავა</div>
-                        </div>
-                        <div class="teacher-card-body">
-                            <p class="teacher-desc">როლი : დამლაგებელი. <br> <a href="#" class="numb link" onclick="confirmCall('+995574510241')"> ნომერი : 574 51 02 41 </a><br> მაილი : bokuchava.irma@teachers.gov.ge</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-        </div>
+        </section>
     </main>
 
     <footer class="footer">
-        <div class="footer-container">  
-            <div class="footer-left">
+        <div class="site-container">
+            <div class="footer-top-band">
                 <div class="footer-logo-section">
-                    <img src="../static/img/gerbi.png" alt="gerbi" class="footer-logo">
-                    <div class="footer-school-name">ნოღოხაშის<br>საჯარო სკოლა</div>
+                    <img src="../static/img/gerbi.png" alt="სკოლის გერბი" class="footer-logo">
+                    <div class="footer-school-name">ნოღოხაშის საჯარო სკოლა</div>
                 </div>
                 <div class="footer-social-icons">
-                    <a href="https://www.facebook.com/profile.php?id=100063573340652" target="_blank" class="social-icon" aria-label="social media">
-                        <img src="../static/icon/facebook.svg" alt="facebook">
+                    <a href="https://www.facebook.com/profile.php?id=100063573340652" target="_blank" rel="noopener" class="social-icon" aria-label="Facebook">
+                        <img src="../static/icon/facebook.svg" alt="Facebook">
                     </a>
-                    <a href="https://mes.gov.ge/" target="_blank" class="social-icon mini" aria-label="Social Media">
-                        <img src="../static/icon/saministro.svg" alt="saministro">
+                    <a href="https://mes.gov.ge/" target="_blank" rel="noopener" class="social-icon" aria-label="სამინისტრო">
+                        <img src="../static/icon/saministro.svg" alt="სამინისტრო">
                     </a>
-                    <a href="https://naec.ge/" target="_blank" class="social-icon" aria-label="Social Media">
-                        <img src="../static/icon/naec.svg" alt="naec">
+                    <a href="https://naec.ge/" target="_blank" rel="noopener" class="social-icon" aria-label="NAEC">
+                        <img src="../static/icon/naec.svg" alt="NAEC">
                     </a>
-                    <a href="https://onlineschool.emis.ge/auth" target="_blank" class="social-icon mini" aria-label="Social Media">
-                        <img src="../static/icon/jurnal.svg" alt="jurnali">
+                    <a href="https://onlineschool.emis.ge/auth" target="_blank" rel="noopener" class="social-icon" aria-label="ელექტრონული ჟურნალი">
+                        <img src="../static/icon/jurnal.svg" alt="ჟურნალი">
                     </a>
                 </div>
             </div>
 
-            <div class="footer-middle">
-                <h3 class="footer-heading footer-toggle"> ზოგადი ინფორმაცია <span class="arrow">▼</span></h3>
-                <nav class="footer-links">
-                    <a href="our-school/istoria.html">ისტორია</a>
-                    <a href="our-school/infrastuctura.html">ინფრასტრუქტურა</a>
-                    <a href="our-school/struqtura.html">ორგანიზაციული სტრუქტურა</a>
-                    <a href="studying-process/registracia.html">სკოლაში რეგისტრაცია</a>
-                    <a href="gallery.html">გალერეა</a>
-                    <a href="news.html">სიახლეები</a>
-                </nav>
-            </div>
+            <div class="footer-columns">
+                <div>
+                    <h3 class="footer-heading">ზოგადი ინფორმაცია</h3>
+                    <nav class="footer-links">
+                        <a href="our-school/istoria.html">ისტორია</a>
+                        <a href="our-school/infrastruqtura.html">ინფრასტრუქტურა</a>
+                        <a href="our-school/struqtura.html">ორგანიზაციული სტრუქტურა</a>
+                        <a href="our-school/dokumentebi.html">იურიდიული დოკუმენტები</a>
+                    </nav>
+                </div>
 
-            <div class="footer-right">
-                <a href="contact.html"><h3 class="footer-heading">კონტაქტი</h3></a>
-                <div class="footer-contact">
-                    <a href="https://maps.app.goo.gl/xTBkVukLy9KH2Gym8" target="_blank">
-                        <div class="contact-item">
+                <div>
+                    <h3 class="footer-heading">სასწავლო პროცესი</h3>
+                    <nav class="footer-links">
+                        <a href="personal.html">პერსონალი</a>
+                        <a href="studying-process/wreebi.html">წრეები/კლუბები</a>
+                        <a href="studying-process/registracia.html">სკოლაში რეგისტრაცია</a>
+                        <a href="gallery.html">გალერეა</a>
+                        <a href="news.html">სიახლეები</a>
+                    </nav>
+                </div>
+
+                <div>
+                    <h3 class="footer-heading"><a href="contact.html">კონტაქტი</a></h3>
+                    <div class="footer-contact">
+                        <a href="https://maps.app.goo.gl/xTBkVukLy9KH2Gym8" target="_blank" rel="noopener" class="contact-item">
                             <img src="../static/icon/location_on.svg" alt="">
-                            <span>ქ.აბაშა, შუბლაძის #23</span>
-                        </div>
-                    </a>
-                    <div class="contact-item">
-                        <img src="../static/icon/call.svg" alt="">
-                        <a href="tel:+995577559345" class="numb">+995 577 55 93 45</a>
-                    </div>
-                    <div class="contact-item">
-                        <img src="static/icon/mail.svg" alt="">
-                        <a href="https://mail.google.com/mail/?view=cm&to=noghokhashi@mes.gov.ge" target="_blank">
-                            noghokhashi@mes.gov.ge
+                            <span>ქ. აბაშა, შუბლაძის #23</span>
+                        </a>
+                        <a href="tel:+995577559345" class="contact-item">
+                            <img src="../static/icon/call.svg" alt="">
+                            <span>+995 577 55 93 45</span>
+                        </a>
+                        <a href="mailto:noghokhashi@mes.gov.ge" class="contact-item">
+                            <img src="../static/icon/mail.svg" alt="">
+                            <span>noghokhashi@mes.gov.ge</span>
                         </a>
                     </div>
                 </div>
             </div>
-        </div>
 
-        <div class="footer-separator"></div>
-        <div class="footer-bottom">© ყველა უფლება დაცულია. ნოღოხაშის საჯარო სკოლა</div>
+            <div class="footer-bottom">
+                <span>© ყველა უფლება დაცულია. ნოღოხაშის საჯარო სკოლა</span>
+                <span>სსიპ ქალაქ აბაშის ნოღოხაშის საჯარო სკოლა</span>
+            </div>
+        </div>
     </footer>
-    
-    <button class="scroll-top" id="scrollTopBtn">
-        ↑
-    </button>
+
+    <button type="button" class="scroll-top" id="scrollTopBtn" aria-label="ზემოთ ასვლა">↑</button>
+
     <script type="module" src="../static/js/global.js"></script>
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
 </body>
 </html>
