@@ -97,14 +97,66 @@
 
         <section class="page-section fade-in">
             <div class="site-container">
-                <div class="institutional-notice">
-                    <h2>ინფორმაცია განახლების პროცესშია</h2>
-                    <p>სკოლის რეაბილიტირებული შენობისა და სასწავლო სივრცეების დეტალური აღწერა მალე განთავსდება ამ გვერდზე. ფოტომასალის სანახავად შეგიძლიათ ეწვიოთ სკოლის გალერეას.</p>
-                    <a href="../gallery.html" class="btn-editorial">გალერეის ნახვა</a>
+                <div class="section-header">
+                    <div>
+                        <span class="section-index">სასწავლო გარემო</span>
+                        <h2 class="section-title">სკოლის სივრცეები</h2>
+                    </div>
+                </div>
+
+                <div class="gallery-grid" id="infraGallery">
+                    <figure class="gallery-item">
+                        <img src="../../static/img/infrastruqtura/1.jpg" alt="სკოლის ინფრასტრუქტურა 1" class="gallery-img" loading="lazy">
+                    </figure>
+                    <figure class="gallery-item">
+                        <img src="../../static/img/infrastruqtura/2.jpg" alt="სკოლის ინფრასტრუქტურა 2" class="gallery-img" loading="lazy">
+                    </figure>
+                    <figure class="gallery-item">
+                        <img src="../../static/img/infrastruqtura/3.jpg" alt="სკოლის ინფრასტრუქტურა 3" class="gallery-img" loading="lazy">
+                    </figure>
+                    <figure class="gallery-item">
+                        <img src="../../static/img/infrastruqtura/4.jpg" alt="სკოლის ინფრასტრუქტურა 4" class="gallery-img" loading="lazy">
+                    </figure>
+                    <figure class="gallery-item">
+                        <img src="../../static/img/infrastruqtura/5.jpg" alt="სკოლის ინფრასტრუქტურა 5" class="gallery-img" loading="lazy">
+                    </figure>
+                    <figure class="gallery-item">
+                        <img src="../../static/img/infrastruqtura/6.jpg" alt="სკოლის ინფრასტრუქტურა 6" class="gallery-img" loading="lazy">
+                    </figure>
+                    <figure class="gallery-item">
+                        <img src="../../static/img/infrastruqtura/7.jpg" alt="სკოლის ინფრასტრუქტურა 7" class="gallery-img" loading="lazy">
+                    </figure>
+                    <figure class="gallery-item">
+                        <img src="../../static/img/infrastruqtura/8.jpg" alt="სკოლის ინფრასტრუქტურა 8" class="gallery-img" loading="lazy">
+                    </figure>
+                    <figure class="gallery-item">
+                        <img src="../../static/img/infrastruqtura/9.jpg" alt="სკოლის ინფრასტრუქტურა 9" class="gallery-img" loading="lazy">
+                    </figure>
+                    <figure class="gallery-item">
+                        <img src="../../static/img/infrastruqtura/10.jpg" alt="სკოლის ინფრასტრუქტურა 10" class="gallery-img" loading="lazy">
+                    </figure>
+                    <figure class="gallery-item">
+                        <img src="../../static/img/infrastruqtura/11.jpg" alt="სკოლის ინფრასტრუქტურა 11" class="gallery-img" loading="lazy">
+                    </figure>
+                    <figure class="gallery-item">
+                        <img src="../../static/img/infrastruqtura/12.jpg" alt="სკოლის ინფრასტრუქტურა 12" class="gallery-img" loading="lazy">
+                    </figure>
+                    <figure class="gallery-item">
+                        <img src="../../static/img/infrastruqtura/13.jpg" alt="სკოლის ინფრასტრუქტურა 13" class="gallery-img" loading="lazy">
+                    </figure>
+                    <figure class="gallery-item">
+                        <img src="../../static/img/infrastruqtura/14.jpg" alt="სკოლის ინფრასტრუქტურა 14" class="gallery-img" loading="lazy">
+                    </figure>
                 </div>
             </div>
         </section>
     </main>
+
+    <!-- Lightbox -->
+    <div class="lightbox-overlay" id="infraLightbox">
+        <button type="button" class="lightbox-close" id="closeInfraLightbox" aria-label="დახურვა">×</button>
+        <img src="" alt="" class="lightbox-image" id="infraLightboxImage">
+    </div>
 
     <footer class="footer">
         <div class="site-container">
@@ -179,5 +231,33 @@
 
     <button type="button" class="scroll-top" id="scrollTopBtn" aria-label="ზემოთ ასვლა">↑</button>
     <script type="module" src="../../static/js/global.js"></script>
+    <script>
+        const infraGallery = document.getElementById("infraGallery");
+        const infraLightbox = document.getElementById("infraLightbox");
+        const infraLightboxImage = document.getElementById("infraLightboxImage");
+        const closeInfraLightbox = document.getElementById("closeInfraLightbox");
+
+        const closeModal = () => {
+            infraLightbox.classList.remove("show");
+            document.body.style.overflow = "";
+        };
+
+        infraGallery.addEventListener("click", (e) => {
+            const img = e.target.closest("img");
+            if (!img) return;
+            infraLightboxImage.src = img.src;
+            infraLightboxImage.alt = img.alt;
+            infraLightbox.classList.add("show");
+            document.body.style.overflow = "hidden";
+        });
+
+        closeInfraLightbox.addEventListener("click", closeModal);
+        infraLightbox.addEventListener("click", (e) => {
+            if (e.target === infraLightbox) closeModal();
+        });
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && infraLightbox.classList.contains("show")) closeModal();
+        });
+    </script>
 </body>
 </html>
