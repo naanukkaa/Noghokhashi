@@ -40,7 +40,16 @@ if (burger && menu) {
         burger.setAttribute("aria-expanded", String(isOpen));
         document.body.style.overflow = isOpen ? "hidden" : "";
     });
+
+    const desktopView = window.matchMedia("(min-width: 1201px)");
+
+    desktopView.addEventListener("change", (event) => {
+        if (event.matches && menu.classList.contains("active")) {
+            burger.click();
+        }
+    });
 }
+
 
 const dropdowns = document.querySelectorAll(".dropdown");
 dropdowns.forEach(dropdown => {
