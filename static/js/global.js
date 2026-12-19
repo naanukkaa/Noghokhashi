@@ -1,14 +1,22 @@
 // =========================================================
 // PAGE LOADER
 // =========================================================
-window.addEventListener("load", () => {
-    const loader = document.getElementById("pageLoader");
-    function hidePageLoader() {
-        if (loader) loader.classList.add("hide");
-    }
-    window.addEventListener("load", () => setTimeout(hidePageLoader, 200));
-    setTimeout(hidePageLoader, 2000);
-});
+const loader = document.getElementById("pageLoader");
+
+function hidePageLoader() {
+    if (loader) loader.classList.add("hide");
+}
+
+if (document.readyState === "complete") {
+    setTimeout(hidePageLoader, 200);
+} else {
+    window.addEventListener("load", () => {
+        setTimeout(hidePageLoader, 200);
+    }, { once: true });
+}
+
+setTimeout(hidePageLoader, 2000);
+
 
 // =========================================================
 // HEADER SCROLL TRANSITION & MOBILE MENU

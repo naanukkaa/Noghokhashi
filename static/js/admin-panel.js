@@ -108,6 +108,7 @@ function getFileExtension(fileName) {
 }
 
 async function uploadToBucket(bucket, file, folderPrefix = "") {
+    file = await compressImageToWebP(file);
     const ext = getFileExtension(file.name);
     const uniqueName = `${Date.now()}_${Math.random().toString(36).slice(2)}.${ext}`;
     const filePath = folderPrefix ? `${folderPrefix}/${uniqueName}` : uniqueName;
@@ -816,6 +817,48 @@ if (clubsListEl) {
         }
     });
 }
+
+async function compressImageToWebP(file, maxWidth = 1600, quality = 0.82) {
+    if (!file || !file.type.startsWith("image/") || file.type === "image/svg+xml") {
+        return file;
+    }
+
+    return new Promise(resolve => {
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+
+        img.onload = () => {
+            URL.revokeObjectURL(url);
+            let { width, height } = img;
+
+            if (width > maxWidth) {
+                height = Math.round((height * maxWidth) / width);
+                width = maxWidth;
+            }
+
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+
+            canvas.toBlob(blob => {
+                if (!blob) return resolve(file);
+                const newName = file.name.replace(/\.[^.]+$/, "") + ".webp";
+                resolve(new File([blob], newName, { type: "image/webp" }));
+            }, "image/webp", quality);
+        };
+
+        img.onerror = () => {
+            URL.revokeObjectURL(url);
+            resolve(file);
+        };
+
+        img.src = url;
+    });
+}
+
 
 // =========================================================
 // INIT SESSION
