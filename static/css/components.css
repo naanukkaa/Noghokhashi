@@ -134,11 +134,13 @@
     z-index: 9996;
 }
 
-.dropdown:hover .dropdown-menu {
+.dropdown:hover .dropdown-menu,
+.dropdown:focus-within .dropdown-menu {
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
 }
+
 
 .dropdown-inner {
     max-width: var(--container-max);
@@ -927,7 +929,7 @@
 /* =========================================================
    RESPONSIVE BREAKPOINTS
 ========================================================= */
-@media (max-width: 1024px) {
+@media (max-width: 1200px) {
     .nav-container {
         padding: 0 24px;
     }

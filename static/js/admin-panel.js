@@ -357,10 +357,18 @@ if (newsForm) {
                     .from("news")
                     .insert([{ title, description, date, image: imageUrl }]);
                 if (error) throw error;
+
+                // სიახლის ფოტოს ავტომატური დამატება გალერეაში
+                if (imageUrl) {
+                    const { error: galleryError } = await supabase
+                        .from("gallery")
+                        .insert([{ image: imageUrl, caption: title, date }]);
+                    if (galleryError) console.warn("Gallery auto-sync error:", galleryError);
+                }
             }
 
             resetNewsForm();
-            await loadNews();
+            await Promise.all([loadNews(), loadGallery()]);
         } catch (error) {
             console.error("Save news error:", error);
             alert("შეცდომა: " + error.message);
@@ -369,6 +377,7 @@ if (newsForm) {
         }
     });
 }
+
 
 if (newsListEl) {
     newsListEl.addEventListener("click", async event => {
@@ -455,8 +464,8 @@ async function loadGallery() {
 
 if (galleryImageInput) {
     galleryImageInput.addEventListener("change", () => {
-        const file = galleryImageInput.files[0];
-        if (!file) {
+        const files = Array.from(galleryImageInput.files || []);
+        if (!files.length) {
             galleryPreview.classList.add("hidden");
             return;
         }
@@ -465,29 +474,31 @@ if (galleryImageInput) {
             galleryPreview.style.backgroundImage = `url('${ev.target.result}')`;
             galleryPreview.classList.remove("hidden");
         };
-        reader.readAsDataURL(file);
+        reader.readAsDataURL(files[0]);
     });
 }
 
 if (galleryForm) {
     galleryForm.addEventListener("submit", async event => {
         event.preventDefault();
-        const file = galleryImageInput.files[0];
+        const files = Array.from(galleryImageInput.files || []).filter(f => f.type.startsWith("image/"));
         const caption = galleryCaptionInput.value.trim();
         const date = galleryDateInput.value || getTodayString();
 
-        if (!file) {
-            alert("გთხოვთ, აირჩიოთ ფოტო.");
+        if (!files.length) {
+            alert("გთხოვთ, აირჩიოთ მინიმუმ ერთი ფოტო.");
             return;
         }
 
-        showLoader("იტვირთება...", "ფოტო ემატება გალერეაში");
         try {
-            const uploaded = await uploadToBucket(GALLERY_BUCKET, file);
-            const { error } = await supabase
-                .from("gallery")
-                .insert([{ image: uploaded.publicUrl, caption: caption || null, date }]);
-            if (error) throw error;
+            for (let i = 0; i < files.length; i++) {
+                showLoader("იტვირთება...", `ფოტო ${i + 1} / ${files.length}`);
+                const uploaded = await uploadToBucket(GALLERY_BUCKET, files[i]);
+                const { error } = await supabase
+                    .from("gallery")
+                    .insert([{ image: uploaded.publicUrl, caption: caption || null, date }]);
+                if (error) throw error;
+            }
 
             galleryForm.reset();
             galleryDateInput.value = getTodayString();
@@ -501,6 +512,7 @@ if (galleryForm) {
         }
     });
 }
+
 
 if (galleryListEl) {
     galleryListEl.addEventListener("click", async event => {

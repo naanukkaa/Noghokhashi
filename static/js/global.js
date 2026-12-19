@@ -1,12 +1,13 @@
-import { supabase, escapeHtml, formatGeorgianDate } from "./supabase.js";
-
 // =========================================================
 // PAGE LOADER
 // =========================================================
 window.addEventListener("load", () => {
     const loader = document.getElementById("pageLoader");
-    if (!loader) return;
-    setTimeout(() => loader.classList.add("hide"), 200);
+    function hidePageLoader() {
+        if (loader) loader.classList.add("hide");
+    }
+    window.addEventListener("load", () => setTimeout(hidePageLoader, 200));
+    setTimeout(hidePageLoader, 2000);
 });
 
 // =========================================================
@@ -40,7 +41,7 @@ dropdowns.forEach(dropdown => {
 
     trigger.addEventListener("click", event => {
         event.preventDefault();
-        if (window.innerWidth <= 1024) {
+        if (window.innerWidth <= 1200) {
             const isActive = dropdown.classList.contains("active");
             dropdowns.forEach(d => d.classList.remove("active"));
             if (!isActive) dropdown.classList.add("active");
@@ -131,6 +132,7 @@ async function loadHomeNewsSpread() {
     if (!featuredNewsEl || !secondaryNewsEl) return;
 
     try {
+        const { supabase, escapeHtml, formatGeorgianDate } = await import("./supabase.js");
         const { data, error } = await supabase
             .from("news")
             .select("id, title, description, date, image")
@@ -186,7 +188,7 @@ if (featuredNewsEl && secondaryNewsEl) {
 const clubsIndexEl = document.getElementById("clubsIndexList");
 const clubPreviewEl = document.getElementById("clubPreviewPanel");
 
-function renderClubPreview(club) {
+function renderClubPreview(club, escapeHtml) {
     if (!clubPreviewEl || !club) return;
 
     const mediaHtml = club.logo
@@ -208,6 +210,7 @@ async function loadHomeClubsDirectory() {
     if (!clubsIndexEl || !clubPreviewEl) return;
 
     try {
+        const { supabase, escapeHtml } = await import("./supabase.js");
         const { data, error } = await supabase
             .from("clubs")
             .select("id, name, direction, students_count, description, logo")
@@ -238,13 +241,13 @@ async function loadHomeClubsDirectory() {
             `;
         }).join("");
 
-        renderClubPreview(data[0]);
+        renderClubPreview(data[0], escapeHtml);
 
         const rows = clubsIndexEl.querySelectorAll(".club-index-row");
         const activateRow = row => {
             const idx = Number(row.dataset.index);
             rows.forEach(r => r.classList.toggle("active", r === row));
-            renderClubPreview(data[idx]);
+            renderClubPreview(data[idx], escapeHtml);
         };
 
         rows.forEach(row => {
@@ -256,6 +259,7 @@ async function loadHomeClubsDirectory() {
         clubsIndexEl.innerHTML = `<p class="empty-state-text">კლუბების ჩატვირთვა ვერ მოხერხდა.</p>`;
     }
 }
+
 
 if (clubsIndexEl && clubPreviewEl) {
     loadHomeClubsDirectory();
