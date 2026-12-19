@@ -351,3 +351,22 @@ if (historyPoints.length && historyPanels.length) {
         });
     });
 }
+
+// =========================================================
+// WEBSPROUT FOOTER CREDIT
+// =========================================================
+const footerBottom = document.querySelector(".footer-bottom");
+if (footerBottom && !footerBottom.querySelector(".websprout-credit")) {
+    const logoUrl = new URL("../icon/logo.png", import.meta.url).href;
+    const credit = document.createElement("a");
+    credit.href = "https://www.facebook.com/profile.php?id=61586914179596"; // <-- აქ ჩასვი შენი ბმული
+    credit.target = "_blank";
+    credit.rel = "noopener noreferrer";
+    credit.className = "websprout-credit";
+    credit.innerHTML = `
+        <span>ვებსაიტი დაამზადა</span>
+        <img src="${logoUrl}" alt="WebSprout" class="websprout-logo">
+        <strong>WebSprout</strong>
+    `;
+    footerBottom.appendChild(credit);
+}
